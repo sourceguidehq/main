@@ -8,8 +8,9 @@ export default function Hero() {
         Find your first open source issue
       </h1>
       <p className="mt-6 max-w-[44ch] text-lg text-muted-foreground sm:text-xl">
-        SourceGuide collects beginner-friendly issues from Google Summer of Code organizations, and
-        the programs, internships and fellowships that support new contributors.
+        An issue is a bug or a task that a project wants help with. SourceGuide collects
+        beginner-friendly ones from Google Summer of Code organizations, plus paid and unpaid
+        programs for new contributors.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Button asChild>

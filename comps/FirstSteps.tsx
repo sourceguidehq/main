@@ -7,7 +7,7 @@ const steps = [
   },
   {
     title: 'Set up the project',
-    text: 'Look for a file called CONTRIBUTING. It explains how to run the code and how to send a change.',
+    text: 'Read its README, and the file called CONTRIBUTING if there is one. They explain how to run the code and send a change.',
   },
   {
     title: 'Open a pull request',
