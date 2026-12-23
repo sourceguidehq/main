@@ -9,7 +9,6 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default: "border text-muted-foreground",
-        brand: "bg-brand/15 text-link",
         strong: "border border-transparent bg-foreground/10 text-foreground",
       },
     },

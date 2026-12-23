@@ -1,7 +1,19 @@
 'use client';
 import { useState } from 'react';
-import Programtile, { type Program } from '@/comps/Programtile';
+import { ArrowUpRight } from 'lucide-react';
+import Mark from '@/comps/Mark';
 import { cn } from '@/lib/utils';
+
+type Program = { name: string; link: string; desc: string; stipend: string };
+
+// Whether it pays is the first thing people want to know, so it sets the order.
+const groups = [
+  { stipend: 'Yes', label: 'Paid', mark: 'full' },
+  { stipend: 'Varies', label: 'Pay varies', mark: 'half' },
+  { stipend: 'No', label: 'Unpaid', mark: 'none' },
+] as const;
+
+const countOf = (n: number) => `${n} ${n === 1 ? 'program' : 'programs'}`;
 
 const options = [
   { label: 'All', value: '' },
@@ -42,7 +54,7 @@ export default function Programs({ programs }: { programs: Program[] }) {
               aria-pressed={stipend === option.value}
               onClick={() => setStipend(option.value)}
               className={cn(
-                'h-11 rounded-md px-4 text-sm font-medium transition-colors',
+                'h-11 rounded-md px-4 font-semibold transition-colors',
                 stipend === option.value
                   ? 'bg-foreground text-background'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -53,18 +65,37 @@ export default function Programs({ programs }: { programs: Program[] }) {
           ))}
         </div>
         <p aria-live="polite" className="text-sm text-muted-foreground sm:ml-auto sm:pb-3">
-          {matches.length} {matches.length === 1 ? 'program' : 'programs'}
+          {countOf(matches.length)}
         </p>
       </div>
 
       {matches.length > 0 ? (
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {matches.map((program) => (
-            <li key={program.name}>
-              <Programtile {...program} />
-            </li>
-          ))}
-        </ul>
+        groups.map(({ stipend: value, label, mark }) => {
+          const group = matches.filter((program) => program.stipend === value);
+          if (group.length === 0) return null;
+          return (
+            <section
+              key={value}
+              aria-labelledby={`pay-${value}`}
+              className="mt-10 border-t pt-5 lg:grid lg:grid-cols-[1fr_3fr] lg:gap-12"
+            >
+              <div className="self-start lg:sticky lg:top-6">
+                <h2 id={`pay-${value}`} className="heading flex items-center gap-3 lg:text-3xl">
+                  <Mark fill={mark} className="h-[0.8em] w-[0.8em]" />
+                  {label}
+                </h2>
+                <p className="mt-2 text-muted-foreground">{countOf(group.length)}</p>
+              </div>
+              <ul className="mt-4 grid gap-x-10 sm:grid-cols-2 lg:-mt-5">
+                {group.map((program) => (
+                  <li key={program.name} className="border-b">
+                    <ProgramLink {...program} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })
       ) : (
         <div className="py-16">
           <p className="text-lg font-medium">No programs match your search</p>
@@ -72,5 +103,22 @@ export default function Programs({ programs }: { programs: Program[] }) {
         </div>
       )}
     </>
+  );
+}
+
+function ProgramLink({ name, link, desc }: Program) {
+  return (
+    <a href={link} target="_blank" rel="noopener noreferrer" className="group flex h-full gap-4 py-5">
+      <span className="min-w-0 flex-1">
+        <span className="block text-lg font-semibold leading-snug transition-colors group-hover:text-link">
+          {name}
+        </span>
+        <span className="mt-1 block text-muted-foreground">{desc}</span>
+      </span>
+      <ArrowUpRight
+        aria-hidden
+        className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-link"
+      />
+    </a>
   );
 }
