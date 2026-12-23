@@ -6,9 +6,9 @@ Welcome to SourceGuide – your hub for navigating the expansive realm of open-s
 
 - [Introduction](#introduction)
 - [Usage](#usage)
+- [Development](#development)
 - [Contributing](#contributing)
 - [License](#license)
-- [Acknowledgements](#acknowledgements)
 - [Contributors](#contributors)
 
 ## Introduction
@@ -30,12 +30,34 @@ To use SourceGuide effectively, follow these tips:
 4. **Contribute and Innovate:**
    - Contribute to ongoing projects or start your own initiatives. Your contributions make a difference!
 
-Happy coding!
+## Development
 
+You need Node.js 18.17 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000. Before you open a pull request, run:
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+Settings are optional and listed in [`.env.example`](.env.example). Set `GITHUB_TOKEN` in production so issue searches don't hit GitHub's anonymous rate limit.
+
+**Adding content**
+
+- Organizations: add the GitHub login and main language to `public/organizations.json`.
+- Programs: add an entry to `public/programs.json`. `stipend` is `Yes`, `No` or `Varies`.
+- Social, Discord and donation links: edit `lib/site.ts`.
 
 ## Contributing
 
-We welcome contributions from the community! If you'd like to contribute to the project, please read our [Contributing Guide](contributing.md) for detailed instructions.
+We welcome contributions from the community! If you'd like to contribute to the project, please read our [Contributing Guide](CONTRIBUTING.md) for detailed instructions.
 
 ## License
 
