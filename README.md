@@ -47,11 +47,11 @@ npm run typecheck
 npm run build
 ```
 
-Settings are optional and listed in [`.env.example`](.env.example). Set `GITHUB_TOKEN` in production so issue searches don't hit GitHub's anonymous rate limit.
+Settings are optional and listed in [`.env.example`](.env.example). Set `GITHUB_TOKEN` in production: every new combination of filters is a GitHub search, and without a token GitHub allows only about 10 a minute.
 
 **Adding content**
 
-- Organizations: add the GitHub login and main language to `public/organizations.json`.
+- Organizations: these come from Google's official list, so don't edit `data/` by hand. Once Google announces a new year, run `npm run update:gsoc -- 2027` with that year. Run `npm run update:gsoc` now and then to refresh repository languages.
 - Programs: add an entry to `public/programs.json`. `stipend` is `Yes`, `No` or `Varies`.
 - Social, Discord and donation links: edit `lib/site.ts`.
 

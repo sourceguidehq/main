@@ -4,6 +4,7 @@ import { MessageSquare } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import type { Issue } from '@/lib/issues';
 import { orgAvatar } from '@/lib/organizations';
+import { cn } from '@/lib/utils';
 
 const MAX_LABELS = 3;
 
@@ -24,7 +25,12 @@ export default function IssueRow({ issue, compact = false }: { issue: Issue; com
         className="mt-0.5 h-9 w-9 shrink-0 rounded-md bg-white"
       />
       <span className="min-w-0 flex-1">
-        <span className="block break-words font-medium leading-snug transition-colors group-hover:text-link">
+        <span
+          className={cn(
+            'break-words font-medium leading-snug transition-colors group-hover:text-link',
+            compact ? 'line-clamp-2' : 'block'
+          )}
+        >
           {issue.title}
         </span>
         <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted-foreground">

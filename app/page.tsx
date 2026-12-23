@@ -1,18 +1,26 @@
 import { Suspense } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import Hero from '@/comps/Hero';
 import IssueRow from '@/comps/IssueRow';
 import IssueSkeleton from '@/comps/IssueSkeleton';
 import IssuesUnavailable from '@/comps/IssuesUnavailable';
+import OrgLogo from '@/comps/OrgLogo';
+import { issuesUrl, noFilters } from '@/lib/issue-filters';
 import { type Issue, loadIssues } from '@/lib/issues';
-import { orgAvatar, orgs } from '@/lib/organizations';
+import { githubOrganizations, gsocYear, organizations } from '@/lib/organizations';
 import programs from '@/public/programs.json';
 
 // See app/issues/page.tsx: only the page is dynamic, the issues are cached.
 export const dynamic = 'force-dynamic';
 
 const LATEST = 5;
+// Well-known projects from different fields. Any that leave GSoC drop out.
+const FEATURED = [
+  'rust-lang', 'jenkinsci', 'processing', 'FreeCAD', 'zulip',
+  'kubeflow', 'openfoodfacts', 'apache', 'CircuitVerse', 'JabRef',
+  'llvm', 'wagtail', 'swiftlang', 'internetarchive', 'JuliaLang',
+].map((login) => login.toLowerCase());
+const featured = githubOrganizations.filter((o) => FEATURED.includes(o.github.toLowerCase()));
 const paid = programs.filter((p) => p.stipend === 'Yes').length;
 
 export default function Home() {
@@ -36,26 +44,21 @@ export default function Home() {
       </div>
 
       <section aria-labelledby="orgs" className="border-t py-14 sm:py-20">
-        <h2 id="orgs" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-          Start with an organization
-        </h2>
-        <ul className="mt-8 grid grid-cols-1 gap-x-8 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {orgs.map(({ org, language }) => (
-            <li key={org}>
-              <Link href={`/issues?org=${org}`} className="group flex items-center gap-3 py-3">
-                <Image
-                  src={orgAvatar(org)}
-                  alt=""
-                  width={40}
-                  height={40}
-                  unoptimized
-                  className="h-10 w-10 shrink-0 rounded-md bg-white"
-                />
-                <span className="min-w-0">
-                  <span className="block truncate font-medium transition-colors group-hover:text-link">
-                    {org}
-                  </span>
-                  <span className="block text-sm text-muted-foreground">{language}</span>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <h2 id="orgs" className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            Start with an organization
+          </h2>
+          <Link href="/organizations" className="inline-link">
+            See all {organizations.length} from GSoC {gsocYear}
+          </Link>
+        </div>
+        <ul className="mt-8 grid grid-cols-1 gap-x-8 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+          {featured.map((org) => (
+            <li key={org.slug}>
+              <Link href={issuesUrl({ org: org.github })} prefetch={false} className="group flex items-center gap-3 py-3">
+                <OrgLogo org={org} />
+                <span className="min-w-0 text-sm font-medium leading-snug transition-colors group-hover:text-link">
+                  {org.name}
                 </span>
               </Link>
             </li>
@@ -82,25 +85,25 @@ export default function Home() {
   );
 }
 
-/** Newest first, but one per repository so a single project can't fill the list. */
+/** Newest first, but one per organization so a single project can't fill the list. */
 function pickLatest(issues: Issue[]) {
   const seen = new Set<string>();
   return issues
     .filter((issue) => {
-      const repo = `${issue.org}/${issue.repo}`;
-      if (issue.assigned || seen.has(repo)) return false;
-      seen.add(repo);
+      if (seen.has(issue.org)) return false;
+      seen.add(issue.org);
       return true;
     })
     .slice(0, LATEST);
 }
 
 async function LatestIssues() {
-  const issues = await loadIssues();
-  if (!issues) return <IssuesUnavailable />;
+  // A full page of results, so there are enough different repositories to pick from.
+  const result = await loadIssues({ ...noFilters, unassigned: true }, 1, 100);
+  if (!result) return <IssuesUnavailable />;
   return (
     <ul className="divide-y">
-      {pickLatest(issues).map((issue) => (
+      {pickLatest(result.issues).map((issue) => (
         <li key={issue.id}>
           <IssueRow issue={issue} compact />
         </li>
