@@ -57,15 +57,15 @@ const questions: { question: string; answer: React.ReactNode }[] = [
 
 export default function Faq() {
   return (
-    <section aria-labeledby="faq" className="grid gap-6 border-t pt-14 lg:grid-cols-[1fr_2fr] lg:gap-16">
-      <h2 id="faq" className="text-2xl font-semibold tracking-tight">
-        Frequently asked questions
+    <section aria-labeledby="faq" className="mt-14 grid gap-6 border-t pt-12 lg:grid-cols-[1fr_2fr] lg:gap-12">
+      <h2 id="faq" className="heading">
+        Common questions
       </h2>
       <Accordion type="single" collapsible className="-mt-5">
         {questions.map(({ question, answer }) => (
           <AccordionItem key={question} value={question}>
-            <AccordionTrigger className="text-lg">{question}</AccordionTrigger>
-            <AccordionContent className="max-w-[65ch] text-base leading-relaxed text-muted-foreground">
+            <AccordionTrigger className="text-lg font-semibold">{question}</AccordionTrigger>
+            <AccordionContent className="max-w-[65ch] text-lg leading-relaxed text-muted-foreground">
               {answer}
             </AccordionContent>
           </AccordionItem>

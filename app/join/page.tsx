@@ -9,39 +9,53 @@ export const metadata: Metadata = {
   description: 'Contribute to SourceGuide, join the community on Discord, or support the project.',
 };
 
+const ways = [
+  {
+    title: 'Work on the site',
+    text: 'Fix something, improve the design, or add a program we should list. The contributing guide in the repository shows how to send a change.',
+    href: site.github,
+    label: 'Contribute on GitHub',
+    Icon: GitHubLogoIcon,
+  },
+  {
+    title: 'Talk to us',
+    text: 'Ask for help, share an idea, or meet the other contributors.',
+    href: site.discord,
+    label: 'Join our Discord',
+    Icon: DiscordLogoIcon,
+  },
+  {
+    title: 'Chip in',
+    text: 'Donations help us improve the site and keep it free for everyone who wants to get into open source.',
+    href: site.donate,
+    label: 'Donate',
+  },
+];
+
 export default function JoinUsPage() {
   return (
     <div className="container">
       <PageHeader title="Join the SourceGuide community">
-        SourceGuide is built by its contributors. Bring your skills and ideas, whether that’s code,
-        design, or a program we should list.
+        SourceGuide is built by its contributors. If you’re looking for a first project, this site
+        can be one.
       </PageHeader>
-      <div className="flex flex-wrap gap-3 pb-14">
-        <Button asChild>
-          <a href={site.github} target="_blank" rel="noopener noreferrer">
-            <GitHubLogoIcon aria-hidden />
-            Contribute on GitHub
-          </a>
-        </Button>
-        <Button asChild variant="outline">
-          <a href={site.discord} target="_blank" rel="noopener noreferrer">
-            <DiscordLogoIcon aria-hidden />
-            Join our Discord
-          </a>
-        </Button>
-      </div>
-      <section className="border-t pt-14">
-        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Support us</h2>
-        <p className="mt-4 max-w-[60ch] text-lg text-muted-foreground">
-          Donations help us improve the site and keep it free for everyone who wants to get into
-          open source.
-        </p>
-        <Button asChild variant="outline" className="mt-6">
-          <a href={site.donate} target="_blank" rel="noopener noreferrer">
-            Donate
-          </a>
-        </Button>
-      </section>
+      <ul>
+        {ways.map(({ title, text, href, label, Icon }, i) => (
+          <li
+            key={title}
+            className="grid gap-x-12 gap-y-4 border-t py-10 lg:grid-cols-[1fr_1.35fr_16rem] lg:items-start"
+          >
+            <h2 className="heading">{title}</h2>
+            <p className="max-w-[50ch] text-lg text-muted-foreground">{text}</p>
+            <Button asChild variant={i === 0 ? 'default' : 'outline'} className="mt-2 justify-self-start lg:mt-0 lg:justify-self-end">
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {Icon ? <Icon aria-hidden /> : null}
+                {label}
+              </a>
+            </Button>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
