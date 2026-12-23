@@ -1,76 +1,71 @@
-"use client";
-import {
-  NavigationMenuLink,
-  NavigationMenuItem,
-  NavigationMenuList,
-  NavigationMenu,
-} from "@/components/ui/navigation-menu";
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet.tsx";
-import Link from "next/link";
+'use client';
+import { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Menu } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { cn } from '@/lib/utils';
+
+const links = [
+  { name: 'Issues', href: '/issues' },
+  { name: 'Programs', href: '/programs' },
+  { name: 'About', href: '/about' },
+  { name: 'Join us', href: '/join' },
+];
 
 export default function Navbar() {
-  const NavLinks = [
-    {
-      name: "About",
-      href: "about",
-    },
-    {
-      name: "Programs",
-      href: "programs",
-    },
-    {
-      name: <Image src="/favicon.svg" alt="logo" width={40} height={40} />,
-      href: "/",
-    },
-    {
-      name: "Issues",
-      href: "issues",
-    },
-    {
-      name: "Join Us",
-      href: "join",
-    },
-  ];
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  const renderLinks = (className: string) =>
+    links.map((link) => {
+      const active = pathname === link.href;
+      return (
+        <li key={link.href}>
+          <Link
+            href={link.href}
+            aria-current={active ? 'page' : undefined}
+            onClick={() => setOpen(false)}
+            className={cn(
+              'block rounded-md transition-colors hover:text-foreground',
+              active ? 'font-medium text-foreground' : 'text-muted-foreground',
+              className
+            )}
+          >
+            {link.name}
+          </Link>
+        </li>
+      );
+    });
 
   return (
-    <div className="my-4 mx-auto">
-      <NavigationMenu className="dark:text-white my-0 mx-auto">
-        <NavigationMenuList>
-          {NavLinks.map((link, index) => (
-            <NavigationMenuItem key={index}>
-              <Link href={link.href}>
-                <NavigationMenuLink className="group sm:block h-9 w-max hidden items-center justify-center rounded-md bg-white px-4 py-2 text-sm font-medium transition-colors hover:bg-gray-100 hover:text-gray-900 focus:bg-gray-100 focus:text-gray-900 focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-gray-100/50 data-[state=open]:bg-gray-100/50 dark:bg-gray-950 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus:bg-gray-800 dark:focus:text-gray-50 dark:data-[active]:bg-gray-800/50 dark:data-[state=open]:bg-gray-800/50">
-                  {link.name}
-                </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
-          ))}
-          {/* mobile navbar */}
-          <NavigationMenuItem>
-            <NavigationMenuLink className="sm:hidden">
-              <Sheet>
-                <SheetTrigger asChild>
-                  <Button variant="outline">Menu</Button>
-                </SheetTrigger>
-                <SheetContent className="dark:text-white">
-                  {NavLinks.map((link, index) => (
-                    <div className="my-5" key={index}>
-                      <Link
-                        href={link.href}
-                        className="flex flex-col gap-5 w-[100%] items-center "
-                      >
-                        <Button className="w-24">{link.name}</Button>
-                      </Link>
-                    </div>
-                  ))}
-                </SheetContent>
-              </Sheet>
-            </NavigationMenuLink>
-          </NavigationMenuItem>
-        </NavigationMenuList>
-      </NavigationMenu>
-    </div>
+    <header className="border-b">
+      <div className="container flex h-16 items-center justify-between">
+        <Link href="/" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+          <Image src="/favicon.svg" alt="" width={30} height={30} priority />
+          SourceGuide
+        </Link>
+
+        <nav aria-label="Main" className="hidden md:block">
+          <ul className="-mr-3 flex gap-1 text-sm">{renderLinks('px-3 py-2')}</ul>
+        </nav>
+
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="-mr-3 md:hidden" aria-label="Open menu">
+              <Menu className="!h-5 !w-5" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent aria-describedby={undefined}>
+            <SheetTitle className="sr-only">Menu</SheetTitle>
+            <nav aria-label="Main">
+              <ul className="mt-12 space-y-1 text-xl">{renderLinks('py-3')}</ul>
+            </nav>
+          </SheetContent>
+        </Sheet>
+      </div>
+    </header>
   );
 }
