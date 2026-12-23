@@ -44,7 +44,7 @@ export default function Navbar() {
   return (
     <header className="border-b">
       <div className="container flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+        <Link href="/" className="flex h-11 items-center gap-2.5 text-lg font-semibold tracking-tight">
           <Image src="/favicon.svg" alt="" width={30} height={30} priority />
           SourceGuide
         </Link>
@@ -59,7 +59,7 @@ export default function Navbar() {
               <Menu className="!h-5 !w-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent aria-describedby={undefined}>
+          <SheetContent aria-describedby={undefined} className="overflow-y-auto">
             <SheetTitle className="sr-only">Menu</SheetTitle>
             <nav aria-label="Main">
               <ul className="mt-12 space-y-1 text-xl">{renderLinks('py-3')}</ul>

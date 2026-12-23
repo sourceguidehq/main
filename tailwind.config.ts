@@ -12,7 +12,8 @@ const config: Config = {
   theme: {
     container: {
       center: true,
-      padding: { DEFAULT: '1.25rem', sm: '2rem' },
+      // One fluid value: per-breakpoint padding only applies to `screens` below.
+      padding: 'clamp(1.25rem, 4vw, 2rem)',
       screens: { '2xl': '1200px' },
     },
     extend: {

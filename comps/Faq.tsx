@@ -1,4 +1,3 @@
-'use client';
 import Link from 'next/link';
 import {
   Accordion,
@@ -28,8 +27,7 @@ const questions: { question: string; answer: React.ReactNode }[] = [
   },
   {
     question: 'Are all GSoC organizations included here?',
-    answer:
-      (
+    answer: (
       <>
         Yes. The{' '}
         <Link href="/organizations" className="inline-link">
@@ -43,23 +41,23 @@ const questions: { question: string; answer: React.ReactNode }[] = [
   {
     question: 'How does it find beginner-friendly issues?',
     answer:
-      'We search GitHub for open issues that the organizations have labelled “good first issue”. Results refresh about once an hour.',
+      'We search GitHub for open issues that the organizations have labeled “good first issue”. Results refresh about once an hour.',
   },
   {
     question: 'How is “Best to start with” ordered?',
     answer:
-      'Recently active issues come first, favouring ones opened by maintainers, with a clear description and not too long a discussion, in projects that recently finished beginner issues. Projects are mixed so one doesn’t fill the list. It is an automatic estimate, so read the issue and ask in a comment before you start.',
+      'Recently active issues come first, favoring ones opened by maintainers, with a clear description and not too long a discussion, in projects that recently finished beginner issues. Projects are mixed so one doesn’t fill the list. It is an automatic estimate, so read the issue and ask in a comment before you start.',
   },
   {
     question: 'Why can’t I find a particular issue?',
     answer:
-      'Issues that are assigned or already have a pull request are hidden unless you tick “Include issues someone is already working on”. The list also only has open issues labelled “good first issue” in the organizations we cover, and a change on GitHub can take about an hour to show.',
+      'Issues that are assigned or already have a pull request are hidden unless you tick “Include issues someone is already working on”. The list also only has open issues labeled “good first issue” in the organizations we cover, and a change on GitHub can take about an hour to show.',
   },
 ];
 
 export default function Faq() {
   return (
-    <section aria-labelledby="faq" className="grid gap-6 border-t py-14 lg:grid-cols-[1fr_2fr] lg:gap-16">
+    <section aria-labeledby="faq" className="grid gap-6 border-t pt-14 lg:grid-cols-[1fr_2fr] lg:gap-16">
       <h2 id="faq" className="text-2xl font-semibold tracking-tight">
         Frequently asked questions
       </h2>

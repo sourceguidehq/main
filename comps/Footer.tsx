@@ -31,7 +31,7 @@ export default function Footer() {
     <footer className="mt-24 border-t text-sm">
       <div className="container grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-[1fr_auto_auto] md:gap-x-20">
         <div className="col-span-2 md:col-span-1">
-          <Link href="/" className="inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+          <Link href="/" className="-my-2 inline-flex items-center gap-2.5 py-2 text-lg font-semibold tracking-tight">
             <Image src="/favicon.svg" alt="" width={30} height={30} />
             SourceGuide
           </Link>

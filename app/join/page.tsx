@@ -30,7 +30,7 @@ export default function JoinUsPage() {
           </a>
         </Button>
       </div>
-      <section className="border-t py-14">
+      <section className="border-t pt-14">
         <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Support us</h2>
         <p className="mt-4 max-w-[60ch] text-lg text-muted-foreground">
           Donations help us improve the site and keep it free for everyone who wants to get into

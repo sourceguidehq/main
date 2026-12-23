@@ -33,11 +33,11 @@ export default function Home() {
             <h2 id="starters" className="font-medium">
               Good issues to start with
             </h2>
-            <Link href="/issues" className="inline-link text-sm">
+            <Link href="/issues" className="inline-link -my-3 py-3 text-sm">
               See all
             </Link>
           </div>
-          <Suspense fallback={<IssueSkeleton rows={STARTERS} />}>
+          <Suspense fallback={<IssueSkeleton rows={STARTERS} compact />}>
             <StarterIssues />
           </Suspense>
         </section>
@@ -48,7 +48,7 @@ export default function Home() {
           <h2 id="orgs" className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Start with an organization
           </h2>
-          <Link href="/organizations" className="inline-link">
+          <Link href="/organizations" className="inline-link -my-2.5 py-2.5">
             See all {organizations.length} from GSoC {gsocYear}
           </Link>
         </div>
@@ -68,7 +68,7 @@ export default function Home() {
 
       <section
         aria-labelledby="programs"
-        className="grid gap-6 border-t py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-20"
+        className="grid gap-6 border-t pt-14 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:gap-20"
       >
         <h2 id="programs" className="text-2xl font-semibold tracking-tight sm:text-3xl">
           Get mentored, and often paid, to contribute
