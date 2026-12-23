@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 const MAX_TECH = 4;
+const linkClass = 'inline-link py-3 sm:py-1.5';
 const categories = Array.from(new Set(organizations.flatMap((o) => o.categories))).sort((a, b) =>
   a.localeCompare(b)
 );
@@ -51,22 +52,22 @@ function OrgCard({ org }: { org: Organization }) {
           <p className="mt-1 text-sm text-muted-foreground">{org.tagline}</p>
         </div>
       </div>
-      <ul aria-label="Technologies" className="mb-4 mt-4 flex flex-wrap gap-1.5">
+      <ul aria-label="Technologies" className="mb-3 mt-4 flex flex-wrap gap-1.5 sm:mb-4">
         {org.tech.slice(0, MAX_TECH).map((tech) => (
           <li key={tech} className="flex">
             <Badge>{tech}</Badge>
           </li>
         ))}
       </ul>
-      <div className="mt-auto flex flex-wrap gap-x-5 text-sm">
+      <div className="-mb-2 mt-auto flex flex-wrap gap-x-5 text-sm sm:mb-0">
         {org.github ? (
-          <Link href={issuesUrl({ org: org.github })} prefetch={false} className="inline-link py-1.5">
+          <Link href={issuesUrl({ org: org.github })} prefetch={false} className={linkClass}>
             Beginner issues
           </Link>
         ) : null}
         {external.map(({ label, href }) =>
           href ? (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="inline-link py-1.5">
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
               {label}
             </a>
           ) : null
