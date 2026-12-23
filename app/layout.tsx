@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Poppins } from 'next/font/google';
+import { Overpass } from 'next/font/google';
 import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/react';
 import Navbar from '@/comps/navbar';
@@ -7,11 +7,12 @@ import Footer from '@/comps/Footer';
 import { site } from '@/lib/site';
 import './globals.css';
 
-const poppins = Poppins({
+// Drawn after the lettering on road signs, and open source itself.
+// One variable file covers every weight.
+const overpass = Overpass({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-poppins',
-  weight: ['400', '500', '600'],
+  variable: '--font-overpass',
 });
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a131b' },
   ],
 };
 
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS;
 
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang="en" className={overpass.variable}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"

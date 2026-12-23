@@ -3,7 +3,7 @@ import { type Organization, orgAvatar } from '@/lib/organizations';
 
 export default function OrgLogo({ org }: { org: Pick<Organization, 'github' | 'logo'> }) {
   const src = org.github ? orgAvatar(org.github) : org.logo;
-  if (!src) return <span className="h-10 w-10 shrink-0 rounded-md bg-muted" />;
+  if (!src) return <span className="h-10 w-10 shrink-0 rounded-md border bg-muted" />;
   return (
     <Image
       src={src}
@@ -11,7 +11,7 @@ export default function OrgLogo({ org }: { org: Pick<Organization, 'github' | 'l
       width={40}
       height={40}
       unoptimized
-      className="h-10 w-10 shrink-0 rounded-md bg-white object-contain"
+      className="h-10 w-10 shrink-0 rounded-md border bg-white object-contain"
     />
   );
 }

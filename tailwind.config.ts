@@ -27,11 +27,17 @@ const config: Config = {
         brand: token('brand'),
         'brand-foreground': token('brand-foreground'),
         link: token('link'),
+        route: token('route'),
       },
       fontFamily: {
-        sans: ['var(--font-poppins)', 'sans-serif'],
+        sans: ['Accents', 'var(--font-overpass)', 'sans-serif'],
       },
+      borderRadius: { md: '8px' },
       keyframes: {
+        'route-in': {
+          from: { transform: 'scaleY(0)' },
+          to: { transform: 'scaleY(1)' },
+        },
         'accordion-down': {
           from: { height: '0' },
           to: { height: 'var(--radix-accordion-content-height)' },
@@ -42,6 +48,7 @@ const config: Config = {
         },
       },
       animation: {
+        'route-in': 'route-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1)',
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
       },

@@ -3,29 +3,40 @@
 @tailwind utilities;
 
 /* Colours are RGB channels so Tailwind can apply opacity (e.g. bg-brand/10). */
+/* Overpass draws these as accents on the letter before them. Issue titles are
+   full of backticks, so they come from a system font instead. */
+@font-face {
+  font-family: 'Accents';
+  src: local('Arial'), local('Helvetica Neue'), local('Roboto'), local('Liberation Sans');
+  unicode-range: U+60, U+A8, U+B4;
+}
+
 @layer base {
   :root {
     color-scheme: light dark;
     --background: 255 255 255;
-    --foreground: 17 20 24;
-    --muted: 243 245 247;
-    --muted-foreground: 86 95 106;
-    --border: 222 226 231;
-    --control: 130 140 152;
+    --foreground: 8 22 32;
+    --muted: 240 244 247;
+    --muted-foreground: 78 92 104;
+    --border: 216 223 229;
+    --control: 124 138 151;
+    /* The two colors of the logo: blue leads, gray is the way after that. */
     --brand: 35 171 242;
     --brand-foreground: 4 20 30;
+    --route: 168 176 184;
     --link: 5 103 156;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --background: 9 9 11;
-      --foreground: 240 243 246;
-      --muted: 22 24 28;
-      --muted-foreground: 158 167 178;
-      --border: 42 46 53;
-      --control: 104 113 125;
+      --background: 10 19 27;
+      --foreground: 236 242 246;
+      --muted: 20 32 43;
+      --muted-foreground: 152 167 180;
+      --border: 38 53 66;
+      --control: 103 122 138;
       --link: 92 194 248;
+      --route: 88 102 115;
     }
   }
 
@@ -63,6 +74,10 @@
 }
 
 @layer components {
+  .heading {
+    @apply text-[1.75rem] font-bold leading-[1.1] tracking-tight sm:text-4xl;
+  }
+
   .inline-link {
     @apply text-link underline decoration-link/40 underline-offset-4 transition-colors hover:decoration-link;
   }
