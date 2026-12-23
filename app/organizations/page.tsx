@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Badge } from '@/components/ui/badge';
 import OrgBrowser from '@/comps/OrgBrowser';
 import OrgLogo from '@/comps/OrgLogo';
 import PageHeader from '@/comps/PageHeader';
 import { issuesUrl } from '@/lib/issue-filters';
 import { gsocYear, type Organization, organizations } from '@/lib/organizations';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: `Google Summer of Code ${gsocYear} organizations`,
@@ -44,34 +44,33 @@ function OrgCard({ org }: { org: Organization }) {
     { label: 'Website', href: org.website },
   ];
   return (
-    <article className="flex h-full flex-col rounded-lg border p-5">
-      <div className="flex items-start gap-3">
-        <OrgLogo org={org} />
-        <div className="min-w-0">
-          <h2 className="break-words font-medium leading-snug">{org.name}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{org.tagline}</p>
+    <article className="flex h-full gap-4 border-t py-5">
+      <OrgLogo org={org} />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <h2 className="break-words text-lg font-semibold leading-snug">{org.name}</h2>
+        <p className="mt-0.5 leading-snug">{org.tagline}</p>
+        <p className="mb-2 mt-2 text-sm text-muted-foreground [overflow-wrap:anywhere]">
+          <span className="sr-only">Technologies: </span>
+          {org.tech.slice(0, MAX_TECH).join(', ')}
+        </p>
+        <div className="-mb-3 mt-auto flex flex-wrap gap-x-4 text-[0.9375rem] sm:-mb-1.5">
+          {org.github ? (
+            <Link
+              href={issuesUrl({ org: org.github })}
+              prefetch={false}
+              className={cn(linkClass, 'font-medium')}
+            >
+              Beginner issues
+            </Link>
+          ) : null}
+          {external.map(({ label, href }) =>
+            href ? (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                {label}
+              </a>
+            ) : null
+          )}
         </div>
-      </div>
-      <ul aria-label="Technologies" className="mb-3 mt-4 flex flex-wrap gap-1.5 sm:mb-4">
-        {org.tech.slice(0, MAX_TECH).map((tech) => (
-          <li key={tech} className="flex">
-            <Badge>{tech}</Badge>
-          </li>
-        ))}
-      </ul>
-      <div className="-mb-2 mt-auto flex flex-wrap gap-x-5 text-sm sm:mb-0">
-        {org.github ? (
-          <Link href={issuesUrl({ org: org.github })} prefetch={false} className={linkClass}>
-            Beginner issues
-          </Link>
-        ) : null}
-        {external.map(({ label, href }) =>
-          href ? (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-              {label}
-            </a>
-          ) : null
-        )}
       </div>
     </article>
   );

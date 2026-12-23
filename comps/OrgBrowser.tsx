@@ -64,7 +64,7 @@ export default function OrgBrowser({ items, categories }: { items: Item[]; categ
         {matches.length} {matches.length === 1 ? 'organization' : 'organizations'}
       </p>
       {matches.length > 0 ? (
-        <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-4 grid gap-x-10 md:grid-cols-2 xl:grid-cols-3">
           {matches.map((item) => (
             <li key={item.key}>{item.card}</li>
           ))}
