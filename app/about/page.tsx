@@ -1,84 +1,50 @@
-"use client";
-import Faq from "@/comps/Faq";
+import type { Metadata } from 'next';
+import Faq from '@/comps/Faq';
+import PageHeader from '@/comps/PageHeader';
 
-
-const About = () => {
-  return (
-    <div className="text-center m-10 ">
-      <section className="my-11 sm:my-56 mx-4">
-        <h1 className="text-[rgb(83,169,234)] tracking-widest text-lg">
-          OUR MISSION
-        </h1>
-        <h2 className="scroll-m-20 dark:text-white text-4xl font-semibold tracking-tight lg:text-5xl mt-4">
-          SourceGuide empowers and connects open source enthusiasts worldwide
-        </h2>
-        <p className="dark:text-white sm:mx-[20%] text-lg sm:text-2xl mt-6">
-          We strive to create a dynamic platform that serves as a central hub
-          for discovering, contributing to, and collaborating on innovative open
-          source projects.
-        </p>
-      </section>
-
-      <hr className="m-4 border-slate-500"></hr>
-
-      <section className="text-center sm:grid sm:grid-cols-2 sm:gap-8">
-        {/* Vision Section */}
-        <section className="sm:w-[80%] sm:text-left sm:mr-14 mb-8 sm:mb-0">
-          <h1 className="text-[rgb(83,169,234)] tracking-widest text-lg">
-            OUR VISION
-          </h1>
-          <p className="dark:text-white text-lg text-justify sm:text-2xl mt-6">
-            We envision a future where SourceGuide becomes the go-to destination
-            for developers, mentors, and contributors seeking meaningful
-            opportunities and resources in the open source realm. We aim to
-            foster a culture of knowledge sharing, skill enhancement, and
-            community building, ultimately contributing to the advancement of
-            the global open source ecosystem.
-          </p>
-        </section>
-
-        {/* About Section */}
-        <section className="sm:w-[80%] sm:text-right sm:ml-[20%]">
-          <h1 className="text-[rgb(83,169,234)] tracking-widest text-lg">
-            ABOUT SOURCE GUIDE
-          </h1>
-          <p className="dark:text-white text-lg text-justify sm:text-2xl mt-6">
-            SourceGuide was initiated in 2023 with a visionary goal — to
-            establish a collaborative repository of open source projects,
-            internships, and mentorship opportunities. Founded by <a
-              href="https://github.com/ezhillragesh"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[rgb(83,169,234)]"
-            >
-              EzhillRagesh
-            </a>{' '}
-            and{' '}
-            <a
-              href="https://github.com/ashura-code"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[rgb(83,169,234)]"
-            >
-              AdhityaNantish
-            </a>, our platform is dedicated to providing a curated
-            space where individuals from diverse backgrounds come together to
-            share, contribute, and explore the vast landscape of open source
-            initiatives.
-          </p>
-         
-
-        </section>
-        <section className="sm:w-full sm:mx-auto">
-          <Faq />
-        </section>
-
-        
-        
-      </section>
-      
-    </div>
-  );
+export const metadata: Metadata = {
+  title: 'About',
+  description: 'What SourceGuide is, who started it, and answers to common questions.',
 };
 
-export default About;
+export default function About() {
+  return (
+    <div className="container">
+      <PageHeader title="SourceGuide empowers and connects open source enthusiasts worldwide">
+        We strive to create a dynamic platform that serves as a central hub for discovering,
+        contributing to, and collaborating on innovative open source projects.
+      </PageHeader>
+
+      <div className="grid gap-12 border-t py-14 md:grid-cols-2 md:gap-16">
+        <section>
+          <h2 className="text-2xl font-semibold tracking-tight">Our vision</h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            We envision a future where SourceGuide becomes the go-to destination for developers,
+            mentors, and contributors seeking meaningful opportunities and resources in the open
+            source realm. We aim to foster a culture of knowledge sharing, skill enhancement, and
+            community building, ultimately contributing to the advancement of the global open source
+            ecosystem.
+          </p>
+        </section>
+        <section>
+          <h2 className="text-2xl font-semibold tracking-tight">How it started</h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            SourceGuide was initiated in 2023 to establish a collaborative repository of open source
+            projects, internships, and mentorship opportunities. It was founded by{' '}
+            <a href="https://github.com/ezhillragesh" target="_blank" rel="noopener noreferrer" className="inline-link">
+              Ezhill Ragesh
+            </a>{' '}
+            and{' '}
+            <a href="https://github.com/ashura-code" target="_blank" rel="noopener noreferrer" className="inline-link">
+              Adhitya Nantish
+            </a>
+            , and provides a curated space where people from diverse backgrounds can share,
+            contribute to, and explore open source initiatives.
+          </p>
+        </section>
+      </div>
+
+      <Faq />
+    </div>
+  );
+}

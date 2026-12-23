@@ -1,40 +1,47 @@
-import React from 'react';
-import Link from 'next/link';
+import type { Metadata } from 'next';
+import { DiscordLogoIcon, GitHubLogoIcon } from '@radix-ui/react-icons';
 import { Button } from '@/components/ui/button';
-import { CircleDollarSign, Gamepad2, Github } from 'lucide-react';
+import PageHeader from '@/comps/PageHeader';
+import { site } from '@/lib/site';
 
-const JoinUsPage: React.FC = () => {
+export const metadata: Metadata = {
+  title: 'Join us',
+  description: 'Contribute to SourceGuide, join the community on Discord, or support the project.',
+};
+
+export default function JoinUsPage() {
   return (
-    <div className="container mx-auto text-center py-10 light:bg-[#F9DEC2] dark:bg-[#09090B] dark:text-white">
-      <section className='mb-4'>
-        <h1 className="text-5xl font-semibold mb-4">Support Us</h1>
-        <p className="text-lg text-muted-foreground m-[3rem] ">
-          SourceGuide thrives on community passion, and your support fuels our growth. Consider contributing to our project with a donation, an investment that enhances features, supports diverse projects, and solidifies SourceGuide as the go-to platform for open source enthusiasts. Your generosity catalyzes positive change, unlocking possibilities for innovation and collaborative exploration. Join us on this transformative journey; your support isn't just appreciated—it's instrumental in sculpting SourceGuide's future as a dynamic hub for open-source enthusiasts.
-        </p>
-        <Link href="https://www.buymeacoffee.com/sourceguide">
-          <Button> <CircleDollarSign className="mr-2 h-5 w-5" /> Donate Now</Button>
-        </Link>
-      </section>
-      <section className="mb-2">
-        <h1 className="text-5xl font-semibold ">
-          Join the SourceGuide Community
-        </h1>
-        <p className="text-lg text-muted-foreground  m-[3rem]">
-          Welcome to the beating heart of SourceGuide, the nucleus where dedicated contributors, much like yourself, play a pivotal role in shaping the future landscape of open source technology. At SourceGuide, we extend a warm invitation for you to immerse yourself in our vibrant community, a melting pot of diverse talents, and contribute your unique skills, innovative ideas, and boundless enthusiasm.
-
-          By joining hands with us, you aren't just a participant; you're a co-creator, an integral part of a collective journey towards excellence. Unleash your potential and become a catalyst for positive change within the open-source realm. Your collaboration is what makes SourceGuide a dynamic hub for innovation, knowledge-sharing, and collective growth.
-        </p>
-        <div className="flex justify-center space-x-4">
-          <Link href="https://github.com/sourceguidehq">
-            <Button> <Github className="mr-2 h-5 w-5" />Contribute Now</Button>
-          </Link>
-          <a href="https://discord.gg/t3Gzz9bF" target="_blank" rel="noreferrer"> 
-            <Button> <Gamepad2 className="mr-2 h-5 w-5" /> Join Discord Server</Button>
+    <div className="container">
+      <PageHeader title="Join the SourceGuide community">
+        SourceGuide is built by its contributors. Bring your skills and ideas, whether that’s code,
+        design, or a program we should list.
+      </PageHeader>
+      <div className="flex flex-wrap gap-3 pb-14">
+        <Button asChild>
+          <a href={site.github} target="_blank" rel="noopener noreferrer">
+            <GitHubLogoIcon aria-hidden />
+            Contribute on GitHub
           </a>
-        </div>
+        </Button>
+        <Button asChild variant="outline">
+          <a href={site.discord} target="_blank" rel="noopener noreferrer">
+            <DiscordLogoIcon aria-hidden />
+            Join our Discord
+          </a>
+        </Button>
+      </div>
+      <section className="border-t py-14">
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Support us</h2>
+        <p className="mt-4 max-w-[60ch] text-lg text-muted-foreground">
+          Donations help us improve the site and keep it free for everyone who wants to get into
+          open source.
+        </p>
+        <Button asChild variant="outline" className="mt-6">
+          <a href={site.donate} target="_blank" rel="noopener noreferrer">
+            Donate
+          </a>
+        </Button>
       </section>
     </div>
   );
-};
-
-export default JoinUsPage;
+}
