@@ -38,19 +38,9 @@ const config: Config = {
           from: { transform: 'scaleY(0)' },
           to: { transform: 'scaleY(1)' },
         },
-        'accordion-down': {
-          from: { height: '0' },
-          to: { height: 'var(--radix-accordion-content-height)' },
-        },
-        'accordion-up': {
-          from: { height: 'var(--radix-accordion-content-height)' },
-          to: { height: '0' },
-        },
       },
       animation: {
         'route-in': 'route-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1)',
-        'accordion-down': 'accordion-down 0.2s ease-out',
-        'accordion-up': 'accordion-up 0.2s ease-out',
       },
     },
   },

@@ -1,10 +1,5 @@
 import Link from 'next/link';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
+import { ChevronDown } from 'lucide-react';
 import { site } from '@/lib/site';
 
 const questions: { question: string; answer: React.ReactNode }[] = [
@@ -55,22 +50,27 @@ const questions: { question: string; answer: React.ReactNode }[] = [
   },
 ];
 
+/** Native, so that it opens without JavaScript and find-in-page can reach the answers. */
 export default function Faq() {
   return (
-    <section aria-labeledby="faq" className="mt-14 grid gap-6 border-t pt-12 lg:grid-cols-[1fr_2fr] lg:gap-12">
+    <section aria-labelledby="faq" className="mt-14 grid gap-6 border-t pt-12 lg:grid-cols-[1fr_2fr] lg:gap-12">
       <h2 id="faq" className="heading">
         Common questions
       </h2>
-      <Accordion type="single" collapsible className="-mt-5">
+      <div className="-mt-5">
         {questions.map(({ question, answer }) => (
-          <AccordionItem key={question} value={question}>
-            <AccordionTrigger className="text-lg font-semibold">{question}</AccordionTrigger>
-            <AccordionContent className="max-w-[65ch] text-lg leading-relaxed text-muted-foreground">
-              {answer}
-            </AccordionContent>
-          </AccordionItem>
+          <details key={question} className="group border-b">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold transition-colors hover:text-link [&::-webkit-details-marker]:hidden">
+              <h3>{question}</h3>
+              <ChevronDown
+                aria-hidden
+                className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
+              />
+            </summary>
+            <p className="max-w-[65ch] pb-5 text-lg leading-relaxed text-muted-foreground">{answer}</p>
+          </details>
         ))}
-      </Accordion>
+      </div>
     </section>
   );
 }
