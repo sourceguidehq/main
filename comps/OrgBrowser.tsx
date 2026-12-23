@@ -42,7 +42,7 @@ export default function OrgBrowser({ items, categories }: { items: Item[]; categ
             type="search"
             value={query}
             onChange={(e) => update(e.target.value, category)}
-            placeholder="Name or technology, such as rust or robotics"
+            placeholder="Name or technology, such as rust"
             className="field mt-1.5 font-normal"
           />
         </label>

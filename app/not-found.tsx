@@ -8,9 +8,7 @@ export default function NotFound() {
   return (
     <div className="container grid items-center gap-12 pt-12 sm:pt-16 lg:grid-cols-2">
       <div>
-        <h1 className="-ml-[0.035em] text-[2.5rem] font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.5rem]">
-          Page not found
-        </h1>
+        <h1 className="title">Page not found</h1>
         <p className="mt-6 max-w-[44ch] text-lg text-muted-foreground">
           This page doesn’t exist or has moved. The issues list is a good place to pick up again.
         </p>
