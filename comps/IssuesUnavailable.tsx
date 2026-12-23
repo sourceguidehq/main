@@ -1,9 +1,14 @@
 export default function IssuesUnavailable() {
   return (
-    <div role="status" className="py-8">
+    <div className="py-8">
       <p className="text-lg font-medium">Couldn’t load issues from GitHub</p>
       <p className="mt-1 text-muted-foreground">
-        GitHub may be limiting requests. Wait a minute, then reload the page.
+        GitHub may be limiting requests. Wait a minute, then{' '}
+        {/* An empty address is the current page. Not a Link, which would keep the failure. */}
+        <a href="" className="inline-link">
+          reload the page
+        </a>
+        .
       </p>
     </div>
   );

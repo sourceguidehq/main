@@ -41,7 +41,7 @@ export default function IssueRow({ issue, compact = false }: { issue: Issue; com
           {issue.title}
         </span>
         <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
-          <span className="break-all">
+          <span className="[overflow-wrap:anywhere]">
             {issue.org}/{issue.repo}
           </span>
           {/* Relative times can tick over between server render and hydration. */}
