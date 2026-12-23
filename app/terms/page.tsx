@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Terms and conditions' };
 export default function TermsAndConditions() {
   return (
     <div className="container">
-      <PageHeader title="Terms and conditions">
+      <PageHeader title="Terms and conditions" stacked>
         Please read these terms and conditions carefully before using our website.
       </PageHeader>
 

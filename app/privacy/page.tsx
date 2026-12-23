@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Privacy policy' };
 export default function PrivacyPolicy() {
   return (
     <div className="container">
-      <PageHeader title="Privacy policy">
+      <PageHeader title="Privacy policy" stacked>
         Your privacy is important to us. This privacy policy explains how we handle user information when you visit our website.
       </PageHeader>
 

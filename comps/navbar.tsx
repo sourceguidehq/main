@@ -31,7 +31,7 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
             className={cn(
               'block rounded-md transition-colors hover:text-foreground',
-              active ? 'font-medium text-foreground' : 'text-muted-foreground',
+              active ? 'font-semibold text-foreground' : 'text-muted-foreground',
               className
             )}
           >
@@ -44,13 +44,18 @@ export default function Navbar() {
   return (
     <header className="border-b">
       <div className="container flex h-16 items-center justify-between">
-        <Link href="/" className="flex h-11 items-center gap-2.5 text-lg font-semibold tracking-tight">
+        <Link href="/" className="flex h-11 items-center gap-2.5 text-xl font-bold tracking-tight">
           <Image src="/favicon.svg" alt="" width={30} height={30} priority />
           SourceGuide
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="-mr-3 flex gap-1 text-sm">{renderLinks('px-3 py-2')}</ul>
+          <ul className="-mr-3 flex gap-1">
+            {/* The current page's link sits on a piece of the route. */}
+            {renderLinks(
+              'relative flex h-16 items-center px-3 aria-[current]:after:absolute aria-[current]:after:inset-x-3 aria-[current]:after:-bottom-px aria-[current]:after:h-[3px] aria-[current]:after:rounded-t-full aria-[current]:after:bg-brand'
+            )}
+          </ul>
         </nav>
 
         <Sheet open={open} onOpenChange={setOpen}>
