@@ -1,6 +1,8 @@
 import 'server-only';
 import { unstable_cache } from 'next/cache';
-import { orgs } from './organizations';
+import type { IssueFilters } from './issue-filters';
+import { repoLanguage } from './languages';
+import { githubOrganizations } from './organizations';
 
 export type Issue = {
   id: number;
@@ -26,10 +28,46 @@ type SearchItem = {
   created_at: string;
 };
 
-const PER_PAGE = 100;
-// GitHub search never returns more than 1000 results.
-const MAX_PAGES = 10;
+export type IssuePage = { total: number; issues: Issue[] };
+
+export const PER_PAGE = 30;
+// GitHub search never returns more than its first 1000 results.
+export const MAX_RESULTS = 1000;
+
 const BEGINNER_LABELS = ['good first issue', 'good-first-issue'];
+
+type GitHubOrganization = (typeof githubOrganizations)[number];
+
+/** Keep in step with scripts/update-gsoc-data.mjs. */
+const searchScope = (o: GitHubOrganization) =>
+  o.repo ? `repo:${o.github}/${o.repo}` : `org:${o.github}`;
+
+/** Drops search operators, so typed text can only ever narrow the results. */
+function plainText(text: string) {
+  return text
+    .replace(/[^\p{L}\p{N}\s.+#_-]/gu, ' ')
+    .split(/\s+/)
+    .map((word) => word.replace(/^-+/, ''))
+    .filter((word) => word && !['AND', 'OR', 'NOT'].includes(word))
+    .join(' ')
+    .slice(0, 100);
+}
+
+function buildQuery({ q, language, org, unassigned }: IssueFilters) {
+  const scope = org ? githubOrganizations.filter((o) => o.github === org) : githubOrganizations;
+  return [
+    plainText(q),
+    'is:open',
+    'is:issue',
+    'archived:false',
+    `label:${BEGINNER_LABELS.map((label) => `"${label}"`).join(',')}`,
+    language ? `language:"${language}"` : '',
+    unassigned ? 'no:assignee' : '',
+    ...scope.map(searchScope),
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
 
 function request(url: string, token?: string) {
   return fetch(url, {
@@ -42,48 +80,15 @@ function request(url: string, token?: string) {
   });
 }
 
-async function searchPage(page: number) {
-  const query = [
-    'is:open',
-    'is:issue',
-    `label:${BEGINNER_LABELS.map((l) => `"${l}"`).join(',')}`,
-    ...orgs.map((o) => `org:${o.org}`),
-  ].join(' ');
-  const params = new URLSearchParams({
-    q: query,
-    sort: 'created',
-    per_page: String(PER_PAGE),
-    page: String(page),
-  });
-
-  const url = `https://api.github.com/search/issues?${params}`;
-
-  // Server-only on purpose: a NEXT_PUBLIC_ variable would ship the token to
-  // every visitor. It works without a token too, at a lower rate limit.
-  const token = process.env.GITHUB_TOKEN;
-  let res = await request(url, token);
-  if (res.status === 401 && token) {
-    console.warn('GITHUB_TOKEN was rejected; searching without it.');
-    res = await request(url);
-  }
-  if (!res.ok) throw new Error(`GitHub search failed with ${res.status}`);
-  return (await res.json()) as { total_count: number; items: SearchItem[] };
-}
-
-const orgByLogin = new Map(
-  orgs.map((o) => [o.org.toLowerCase(), o] as const)
-);
-
 function toIssue(item: SearchItem): Issue {
-  const [owner, repo] = item.repository_url.split('/').slice(-2);
-  const known = orgByLogin.get(owner.toLowerCase());
+  const [org, repo] = item.repository_url.split('/').slice(-2);
   return {
     id: item.id,
     title: item.title,
     url: item.html_url,
-    org: known?.org ?? owner,
+    org,
     repo,
-    language: known?.language ?? '',
+    language: repoLanguage(`${org}/${repo}`),
     labels: item.labels
       .map((l) => l.name)
       .filter((name) => !BEGINNER_LABELS.includes(name.toLowerCase())),
@@ -94,27 +99,45 @@ function toIssue(item: SearchItem): Issue {
 }
 
 /**
- * Every open beginner issue across the listed organizations, newest first.
- * One search covers all of them, and the result is shared by all visitors for
- * an hour. Failures throw, so they are never cached.
+ * One search covers every organization, newest issue first. Each distinct
+ * search is shared by all visitors for an hour. Failures throw, so they are
+ * never cached.
  */
-const getIssues = unstable_cache(
-  async (): Promise<Issue[]> => {
-    const first = await searchPage(1);
-    const pages = Math.min(Math.ceil(first.total_count / PER_PAGE), MAX_PAGES);
-    const rest = await Promise.all(
-      Array.from({ length: Math.max(pages - 1, 0) }, (_, i) => searchPage(i + 2))
-    );
-    return [first, ...rest].flatMap((page) => page.items).map(toIssue);
+const search = unstable_cache(
+  async (query: string, page: number, perPage: number): Promise<IssuePage> => {
+    const params = new URLSearchParams({
+      q: query,
+      sort: 'created',
+      per_page: String(perPage),
+      page: String(page),
+    });
+    const url = `https://api.github.com/search/issues?${params}`;
+
+    // Server-only on purpose: a NEXT_PUBLIC_ variable would ship the token to
+    // every visitor. It works without a token too, at a lower rate limit.
+    const token = process.env.GITHUB_TOKEN;
+    let res = await request(url, token);
+    if (res.status === 401 && token) {
+      console.warn('GITHUB_TOKEN was rejected; searching without it.');
+      res = await request(url);
+    }
+    if (!res.ok) throw new Error(`GitHub search failed with ${res.status}`);
+
+    const body = (await res.json()) as { total_count: number; items: SearchItem[] };
+    return { total: body.total_count, issues: body.items.map(toIssue) };
   },
-  ['beginner-issues'],
+  ['issue-search'],
   { revalidate: 3600 }
 );
 
-/** The issues, or null when GitHub can't be reached. */
-export async function loadIssues(): Promise<Issue[] | null> {
+/** One page of matching issues, or null when GitHub can't be reached. */
+export async function loadIssues(
+  filters: IssueFilters,
+  page = 1,
+  perPage = PER_PAGE
+): Promise<IssuePage | null> {
   try {
-    return await getIssues();
+    return await search(buildQuery(filters), page, perPage);
   } catch (error) {
     console.error('Could not load issues:', error);
     return null;
