@@ -10,6 +10,7 @@ import { site } from '@/lib/site';
 
 const pages = [
   { name: 'Issues', href: '/issues' },
+  { name: 'Organizations', href: '/organizations' },
   { name: 'Programs', href: '/programs' },
   { name: 'About', href: '/about' },
   { name: 'Join us', href: '/join' },

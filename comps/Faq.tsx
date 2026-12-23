@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import {
   Accordion,
   AccordionContent,
@@ -28,17 +29,21 @@ const questions: { question: string; answer: React.ReactNode }[] = [
   {
     question: 'Are all GSoC organizations included here?',
     answer:
-      'We include organizations that have participated in GSoC over the last 5 years consistently.',
+      (
+      <>
+        Yes. The{' '}
+        <Link href="/organizations" className="inline-link">
+          organizations page
+        </Link>{' '}
+        follows Google’s official list. The issues page covers the ones that work on GitHub; for the
+        others, use their project ideas and website links.
+      </>
+    ),
   },
   {
     question: 'How does it find beginner-friendly issues?',
     answer:
-      'We search GitHub for open issues that each organization has labelled “good first issue”. The list refreshes about once an hour.',
-  },
-  {
-    question: 'What does the language next to an issue mean?',
-    answer:
-      'It’s the main language of the organization, not of that specific repository. Check the repository before you start.',
+      'We search GitHub for open issues that the organizations have labelled “good first issue”. Results refresh about once an hour.',
   },
 ];
 
