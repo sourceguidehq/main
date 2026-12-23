@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { formatDistanceToNow } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import Mark from '@/comps/Mark';
+import NewTabArrow from '@/comps/NewTabArrow';
 import type { Issue } from '@/lib/issues';
 import { orgAvatar } from '@/lib/organizations';
 import { cn } from '@/lib/utils';
@@ -27,7 +28,7 @@ function Title({ text }: { text: string }) {
 /** Something about the issue that helps to choose it, or not to. */
 function Sign({ children, warning = false }: { children: string; warning?: boolean }) {
   return (
-    <span className="flex gap-2">
+    <span className={cn('flex gap-2', warning && 'font-medium text-foreground')}>
       <Mark fill={warning ? 'none' : 'full'} className={cn('mt-[3px]', warning && 'text-control')} />
       {children}
     </span>
@@ -57,7 +58,7 @@ export default function IssueRow({ issue, compact = false }: { issue: Issue; com
       <span
         className={cn(
           'min-w-0 flex-1',
-          !compact && 'lg:grid lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:gap-x-10'
+          !compact && 'lg:grid lg:grid-cols-[minmax(0,1fr)_16.5rem] lg:gap-x-10'
         )}
       >
         <span className="block">
@@ -95,10 +96,10 @@ export default function IssueRow({ issue, compact = false }: { issue: Issue; com
           </span>
         </span>
         {!compact && (issue.byMaintainer || finishing || issue.assigned) ? (
-          <span className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-1 lg:flex-col">
+          <span className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-1 lg:flex-col">
             {issue.assigned ? <Sign warning>Already assigned</Sign> : null}
             {issue.byMaintainer ? <Sign>Opened by a maintainer</Sign> : null}
-            {finishing ? <Sign>Project recently finished beginner issues</Sign> : null}
+            {finishing ? <Sign>Beginner issues finished here lately</Sign> : null}
           </span>
         ) : null}
         {!compact ? (
@@ -110,6 +111,7 @@ export default function IssueRow({ issue, compact = false }: { issue: Issue; com
           </span>
         ) : null}
       </span>
+      <NewTabArrow />
     </a>
   );
 }

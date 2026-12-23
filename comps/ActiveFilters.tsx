@@ -7,6 +7,7 @@ import {
   noFilters,
   workTypes,
 } from '@/lib/issue-filters';
+import { opensElsewhere } from '@/lib/utils';
 
 type Props = {
   filters: IssueFilters;
@@ -31,8 +32,7 @@ export default function ActiveFilters({ filters, organizationName, onNavigate }:
   }, [current]);
 
   const follow = (event: React.MouseEvent<HTMLAnchorElement>, index: number) => {
-    // Leave "open in a new tab" to the browser.
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (opensElsewhere(event)) return;
     event.preventDefault();
     removed.current = index;
     onNavigate(event.currentTarget.getAttribute('href') ?? '/issues');

@@ -7,6 +7,7 @@ import IssueRow from '@/comps/IssueRow';
 import IssueSkeleton from '@/comps/IssueSkeleton';
 import IssuesUnavailable from '@/comps/IssuesUnavailable';
 import PageHeader from '@/comps/PageHeader';
+import PageLink from '@/comps/PageLink';
 import {
   activityWindows,
   type IssueFilters,
@@ -139,6 +140,8 @@ async function Results({ result, filters, page }: Loading & { filters: IssueFilt
 
   const { total, issues } = loaded;
   const pages = Math.ceil(Math.min(total, MAX_RESULTS) / PER_PAGE);
+  // To the top of the results rather than of the page, past the filters.
+  const pageUrl = (to: number) => `${issuesUrl(filters, to)}#results`;
 
   if (issues.length === 0) {
     return (
@@ -148,7 +151,7 @@ async function Results({ result, filters, page }: Loading & { filters: IssueFilt
         </p>
         <p className="mt-1 text-muted-foreground">
           {total > 0 ? (
-            <Link href={`${issuesUrl(filters)}#results`} className="inline-link">
+            <Link href={pageUrl(1)} className="inline-link">
               Back to the first page
             </Link>
           ) : (
@@ -173,11 +176,23 @@ async function Results({ result, filters, page }: Loading & { filters: IssueFilt
       </ul>
       {pages > 1 ? (
         <nav aria-label="Pages" className="flex items-center justify-between gap-4 border-t pt-6">
-          <PageLink href={page > 1 ? issuesUrl(filters, page - 1) : null}>Previous</PageLink>
+          {page > 1 ? (
+            <PageLink href={pageUrl(page - 1)}>Previous</PageLink>
+          ) : (
+            <Button variant="outline" disabled>
+              Previous
+            </Button>
+          )}
           <p className="text-sm text-muted-foreground">
             Page {page} of {pages}
           </p>
-          <PageLink href={page < pages ? issuesUrl(filters, page + 1) : null}>Next</PageLink>
+          {page < pages ? (
+            <PageLink href={pageUrl(page + 1)}>Next</PageLink>
+          ) : (
+            <Button variant="outline" disabled>
+              Next
+            </Button>
+          )}
         </nav>
       ) : null}
       {page === LAST_PAGE && total > MAX_RESULTS ? (
@@ -187,20 +202,5 @@ async function Results({ result, filters, page }: Loading & { filters: IssueFilt
         </p>
       ) : null}
     </>
-  );
-}
-
-/** Goes to the top of the results rather than the page, past the filters. */
-function PageLink({ href, children }: { href: string | null; children: string }) {
-  return href ? (
-    <Button asChild variant="outline">
-      <Link href={`${href}#results`} prefetch={false}>
-        {children}
-      </Link>
-    </Button>
-  ) : (
-    <Button variant="outline" disabled>
-      {children}
-    </Button>
   );
 }

@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ActiveFilters from '@/comps/ActiveFilters';
+import LoadingBar from '@/comps/LoadingBar';
 import {
   activityWindows,
   type IssueFilters,
@@ -104,14 +105,13 @@ export default function IssueFilterForm({
         apply();
       }}
     >
-      {/* Seen wherever the page is scrolled to, also when no results are. */}
-      {pending ? (
-        <div aria-hidden className="fixed inset-x-0 top-0 z-50 h-1 animate-pulse bg-brand" />
-      ) : null}
+      {pending ? <LoadingBar /> : null}
       <label htmlFor="q" className="block text-sm font-medium">
         Search
       </label>
       <div className="mt-1.5 flex gap-2">
+        {/* No built-in clear button: it would empty the text but keep the results.
+            The × on the search's chip below clears both. */}
         <input
           id="q"
           name="q"
@@ -119,8 +119,8 @@ export default function IssueFilterForm({
           value={values.q}
           maxLength={100}
           onChange={(e) => setValues({ ...values, q: e.target.value })}
-          placeholder="Words in the issue, such as parser or login"
-          className="field min-w-0"
+          placeholder="Try parser or login"
+          className="field min-w-0 [&::-webkit-search-cancel-button]:hidden"
         />
         <Button type="submit" variant="outline">
           Search
