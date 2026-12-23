@@ -17,7 +17,9 @@ export default function IssueSkeleton({ rows, compact = false }: { rows: number;
           {Array.from({ length: rows }, (_, i) => (
             <div
               key={i}
-              className={cn('flex gap-4 py-4', compact ? 'h-32 sm:h-[6.4rem]' : 'h-52 sm:h-[8.5rem]')}
+              className={cn('flex gap-4 py-4', compact
+                  ? 'h-[7.8rem] sm:h-[4.95rem] lg:h-[6.3rem]'
+                  : 'h-[13.2rem] sm:h-[8.9rem] lg:h-[7.1rem]')}
             >
               <div className="mt-0.5 h-9 w-9 shrink-0 rounded-md bg-muted" />
               <div className="flex-1 space-y-3 pt-1">
