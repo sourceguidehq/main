@@ -25,7 +25,7 @@ const parts = [
   {
     href: '/programs',
     name: 'Programs',
-    text: `${programs.length} fellowships, internships and mentorships, sorted by whether they pay a stipend.`,
+    text: `${programs.length} fellowships, internships and mentorships, grouped by whether they are paid.`,
   },
 ];
 
@@ -54,10 +54,10 @@ export default function About() {
       </section>
 
       <section
-        aria-labelledby="start"
+        aria-labelledby="makers"
         className="mt-14 border-t pt-12 lg:grid lg:grid-cols-[1fr_2fr] lg:gap-12"
       >
-        <h2 id="start" className="heading">
+        <h2 id="makers" className="heading">
           Who made it
         </h2>
         <p className="mt-6 max-w-[60ch] text-lg text-muted-foreground lg:mt-1">

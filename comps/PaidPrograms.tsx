@@ -13,15 +13,15 @@ export default function PaidPrograms() {
     <section aria-labelledby="programs" className="mt-8 bg-brand/10">
       <div className="container grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-12">
         <div>
-          <h2 id="programs" className="text-[2.5rem] font-bold leading-[1.05] tracking-tight sm:text-6xl">
-            {paid} of {programs.length} programs pay a stipend
+          <h2 id="programs" className="title">
+            {paid} of {programs.length} programs are paid
           </h2>
           <p className="mt-5 max-w-[44ch] text-lg text-muted-foreground">
-            Google Summer of Code, Outreachy and the MLH Fellowship are three of them. We list
-            fellowships, internships and mentorships, paid and unpaid.
+            Google Summer of Code, Outreachy and the MLH Fellowship are three of them. Pay can
+            be a stipend, a salary or prize money.
           </p>
           <Button asChild variant="outline" className="mt-7">
-            <Link href="/programs">Compare programs</Link>
+            <Link href="/programs">See programs</Link>
           </Button>
         </div>
         <div className="max-w-sm lg:ml-14">

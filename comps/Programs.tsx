@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import Mark from '@/comps/Mark';
+import NewTabArrow from '@/comps/NewTabArrow';
 import { cn } from '@/lib/utils';
 
 type Program = { name: string; link: string; desc: string; stipend: string };
@@ -46,7 +46,7 @@ export default function Programs({ programs }: { programs: Program[] }) {
             className="field mt-1.5 font-normal"
           />
         </label>
-        <div role="group" aria-label="Filter by stipend" className="flex gap-1">
+        <div role="group" aria-label="Filter by pay" className="flex gap-1">
           {options.map((option) => (
             <button
               key={option.label}
@@ -115,10 +115,7 @@ function ProgramLink({ name, link, desc }: Program) {
         </span>
         <span className="mt-1 block text-muted-foreground">{desc}</span>
       </span>
-      <ArrowUpRight
-        aria-hidden
-        className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-link"
-      />
+      <NewTabArrow />
     </a>
   );
 }
