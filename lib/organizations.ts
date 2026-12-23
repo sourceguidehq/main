@@ -23,4 +23,9 @@ export const githubOrganizations = organizations.filter(
   (o): o is Organization & { github: string } => Boolean(o.github)
 );
 
+/** Categories with at least one organization on GitHub. */
+export const issueCategories = Array.from(
+  new Set(githubOrganizations.flatMap((o) => o.categories))
+).sort((a, b) => a.localeCompare(b));
+
 export const orgAvatar = (login: string) => `https://github.com/${login}.png?size=80`;

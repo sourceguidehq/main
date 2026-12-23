@@ -13,7 +13,7 @@ import programs from '@/public/programs.json';
 // See app/issues/page.tsx: only the page is dynamic, the issues are cached.
 export const dynamic = 'force-dynamic';
 
-const LATEST = 5;
+const STARTERS = 5;
 // Well-known projects from different fields. Any that leave GSoC drop out.
 const FEATURED = [
   'rust-lang', 'jenkinsci', 'processing', 'FreeCAD', 'zulip',
@@ -28,17 +28,17 @@ export default function Home() {
     <div className="container">
       <div className="grid gap-14 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-20 lg:py-24">
         <Hero />
-        <section aria-labelledby="latest">
+        <section aria-labelledby="starters">
           <div className="flex items-baseline justify-between gap-4 border-b pb-3">
-            <h2 id="latest" className="font-medium">
-              Newest beginner issues
+            <h2 id="starters" className="font-medium">
+              Good issues to start with
             </h2>
             <Link href="/issues" className="inline-link text-sm">
               See all
             </Link>
           </div>
-          <Suspense fallback={<IssueSkeleton rows={LATEST} />}>
-            <LatestIssues />
+          <Suspense fallback={<IssueSkeleton rows={STARTERS} />}>
+            <StarterIssues />
           </Suspense>
         </section>
       </div>
@@ -85,8 +85,8 @@ export default function Home() {
   );
 }
 
-/** Newest first, but one per organization so a single project can't fill the list. */
-function pickLatest(issues: Issue[]) {
+/** Best first, but one per organization so a single project can't fill the list. */
+function onePerOrg(issues: Issue[]) {
   const seen = new Set<string>();
   return issues
     .filter((issue) => {
@@ -94,16 +94,16 @@ function pickLatest(issues: Issue[]) {
       seen.add(issue.org);
       return true;
     })
-    .slice(0, LATEST);
+    .slice(0, STARTERS);
 }
 
-async function LatestIssues() {
-  // A full page of results, so there are enough different repositories to pick from.
-  const result = await loadIssues({ ...noFilters, unassigned: true }, 1, 100);
+async function StarterIssues() {
+  // The same search as the first page of /issues, so the two share a cache.
+  const result = await loadIssues(noFilters);
   if (!result) return <IssuesUnavailable />;
   return (
     <ul className="divide-y">
-      {pickLatest(result.issues).map((issue) => (
+      {onePerOrg(result.issues).map((issue) => (
         <li key={issue.id}>
           <IssueRow issue={issue} compact />
         </li>

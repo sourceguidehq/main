@@ -44,10 +44,13 @@ Then open http://localhost:3000. Before you open a pull request, run:
 ```bash
 npm run lint
 npm run typecheck
+npm test
 npm run build
 ```
 
 Settings are optional and listed in [`.env.example`](.env.example). Set `GITHUB_TOKEN` in production: every new combination of filters is a GitHub search, and without a token GitHub allows only about 10 a minute.
+
+`npm test` uses Node's built-in test runner. The "Best to start with" order on the issues page lives in [`lib/ranking.ts`](lib/ranking.ts).
 
 **Adding content**
 

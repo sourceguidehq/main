@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "test": "node --test \"lib/**/*.test.ts\"",
     "update:gsoc": "node scripts/update-gsoc-data.mjs"
   },
   "dependencies": {

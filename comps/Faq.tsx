@@ -45,6 +45,16 @@ const questions: { question: string; answer: React.ReactNode }[] = [
     answer:
       'We search GitHub for open issues that the organizations have labelled “good first issue”. Results refresh about once an hour.',
   },
+  {
+    question: 'How is “Best to start with” ordered?',
+    answer:
+      'Recently active issues come first, favouring ones opened by maintainers, with a clear description and not too long a discussion, in projects that recently finished beginner issues. Projects are mixed so one doesn’t fill the list. It is an automatic estimate, so read the issue and ask in a comment before you start.',
+  },
+  {
+    question: 'Why can’t I find a particular issue?',
+    answer:
+      'Issues that are assigned or already have a pull request are hidden unless you tick “Include issues someone is already working on”. The list also only has open issues labelled “good first issue” in the organizations we cover, and a change on GitHub can take about an hour to show.',
+  },
 ];
 
 export default function Faq() {

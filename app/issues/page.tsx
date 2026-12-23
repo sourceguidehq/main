@@ -2,20 +2,29 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import ActiveFilters from '@/comps/ActiveFilters';
 import IssueFilterForm from '@/comps/IssueFilterForm';
 import IssueRow from '@/comps/IssueRow';
 import IssueSkeleton from '@/comps/IssueSkeleton';
 import IssuesUnavailable from '@/comps/IssuesUnavailable';
 import PageHeader from '@/comps/PageHeader';
-import { type IssueFilters, issuesUrl } from '@/lib/issue-filters';
+import {
+  activityWindows,
+  type IssueFilters,
+  issuesUrl,
+  noFilters,
+  type Sort,
+  sorts,
+  workTypes,
+} from '@/lib/issue-filters';
 import { loadIssues, MAX_RESULTS, PER_PAGE } from '@/lib/issues';
 import { languages } from '@/lib/languages';
-import { githubOrganizations, gsocYear } from '@/lib/organizations';
+import { githubOrganizations, gsocYear, issueCategories } from '@/lib/organizations';
 
 export const metadata: Metadata = {
   title: 'Beginner-friendly GSoC issues',
   description:
-    'Open "good first issue" tickets from Google Summer of Code organizations. Filter by language, organization or keyword.',
+    'Open "good first issue" tickets from Google Summer of Code organizations. Filter by language, type of work, organization or keyword.',
 };
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -23,21 +32,39 @@ type SearchParams = Record<string, string | string[] | undefined>;
 const LAST_PAGE = Math.ceil(MAX_RESULTS / PER_PAGE);
 const formatCount = (n: number) => n.toLocaleString('en-US');
 
+const ORDER: Record<Sort, string> = {
+  recommended:
+    'Recently active ones come first, favouring those opened by maintainers in projects that recently finished beginner issues. Projects are mixed.',
+  newest: 'Newest first.',
+  active: 'Recently active first.',
+};
+
 function parse(params: SearchParams): { filters: IssueFilters; page: number } {
   const read = (key: string) => {
     const value = params[key];
     return (Array.isArray(value) ? value[0] : value) ?? '';
   };
   // Only known values pass, because these end up in the GitHub query.
-  const pick = (options: string[], key: string) =>
+  const pick = <T extends string>(options: readonly T[], key: string): T | '' =>
     options.find((o) => o.toLowerCase() === read(key).toLowerCase()) ?? '';
+  const values = (options: readonly { value: string }[]) => options.map((o) => o.value);
+  const category = pick(issueCategories, 'category');
+  const org = pick(githubOrganizations.map((o) => o.github), 'org');
+  // A category that leaves out the chosen organization would match nothing.
+  const outside =
+    org && !githubOrganizations.find((o) => o.github === org)?.categories.includes(category);
   const page = Math.trunc(Number(read('page'))) || 1;
   return {
     filters: {
-      q: read('q').slice(0, 100),
+      q: read('q').trim().slice(0, 100),
       language: pick(languages, 'language'),
-      org: pick(githubOrganizations.map((o) => o.github), 'org'),
-      unassigned: read('unassigned') === '1',
+      category: outside ? '' : category,
+      org,
+      type: pick(values(workTypes), 'type') as IssueFilters['type'],
+      active: pick(values(activityWindows), 'active') as IssueFilters['active'],
+      quiet: read('quiet') === '1',
+      taken: read('taken') === '1',
+      sort: (pick(values(sorts), 'sort') || noFilters.sort) as Sort,
     },
     page: Math.min(Math.max(page, 1), LAST_PAGE),
   };
@@ -45,18 +72,27 @@ function parse(params: SearchParams): { filters: IssueFilters; page: number } {
 
 export default function IssuesPage({ searchParams }: { searchParams: SearchParams }) {
   const { filters, page } = parse(searchParams);
+  const organization = githubOrganizations.find((o) => o.github === filters.org);
 
   return (
     <div className="container">
       <PageHeader title="Beginner-friendly GSoC issues">
         Open issues labelled “good first issue” by the {githubOrganizations.length} organizations
-        from Google Summer of Code {gsocYear} that work on GitHub.
+        from Google Summer of Code {gsocYear} that work on GitHub. Issues that are already assigned
+        or have a pull request are hidden by default.
       </PageHeader>
       <IssueFilterForm
         filters={filters}
         languages={languages}
-        organizations={githubOrganizations.map(({ github, name }) => ({ github, name }))}
-      />
+        categories={issueCategories}
+        organizations={githubOrganizations.map(({ github, name, categories }) => ({
+          github,
+          name,
+          categories,
+        }))}
+      >
+        <ActiveFilters filters={filters} organizationName={organization?.name} />
+      </IssueFilterForm>
       <Suspense key={issuesUrl(filters, page)} fallback={<IssueSkeleton rows={8} />}>
         <Results filters={filters} page={page} />
       </Suspense>
@@ -83,7 +119,7 @@ async function Results({ filters, page }: { filters: IssueFilters; page: number 
               Back to the first page
             </Link>
           ) : (
-            'Some organizations have no beginner issues open right now. Try another language or organization.'
+            'Some organizations have no beginner issues open right now. Try removing a filter.'
           )}
         </p>
       </div>
@@ -93,9 +129,9 @@ async function Results({ filters, page }: { filters: IssueFilters; page: number 
   return (
     <>
       <p role="status" className="border-b pb-3 pt-4 text-sm text-muted-foreground">
-        {formatCount(total)} open {total === 1 ? 'issue' : 'issues'}, newest first
+        {formatCount(total)} open {total === 1 ? 'issue' : 'issues'}. {ORDER[filters.sort]}
         {total > MAX_RESULTS
-          ? `. You can page through the newest ${formatCount(MAX_RESULTS)}; use the filters to reach the rest.`
+          ? ` You can page through the first ${formatCount(MAX_RESULTS)}; use the filters to reach the rest.`
           : null}
       </p>
       <ul className="divide-y">
