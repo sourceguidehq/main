@@ -1,13 +1,13 @@
 [
   {
     "name": "MLH Open Source Fellowship",
-    "link": "https://fellowship.mlh.io/",
+    "link": "https://fellowship.mlh.com/",
     "desc": "MLH's fellowship program for aspiring open source contributors.",
     "stipend": "Yes"
   },
   {
     "name": "Season of KDE",
-    "link": "https://season.kde.org/",
+    "link": "https://mentorship.kde.org/sok/",
     "desc": "Opportunity to contribute to KDE community projects.",
     "stipend": "No"
   },
@@ -18,14 +18,8 @@
     "stipend": "Yes"
   },
   {
-    "name": "Radare Summer of Code",
-    "link": "https://rada.re/gsoc/2020/",
-    "desc": "Participate in Radare's GSoC program.",
-    "stipend": "Yes"
-  },
-  {
     "name": "Open Mainframe Project - Linux Foundation",
-    "link": "https://www.openmainframeproject.org/projects/internship-program",
+    "link": "https://openmainframeproject.org/community/mentorship-program/",
     "desc": "Linux Foundation's internship program for mainframe projects.",
     "stipend": "Yes"
   },
@@ -37,14 +31,8 @@
   },
   {
     "name": "LFN Mentorship Program",
-    "link": "https://wiki.lfnetworking.org/display/LN/LFN+Mentorship+Program",
+    "link": "https://lf-networking.atlassian.net/wiki/spaces/LN/pages/15632866/LFN+Mentorship+Program",
     "desc": "Linux Foundation Networking's mentorship program.",
-    "stipend": "Yes"
-  },
-  {
-    "name": "RARE Technologies Student Incubator Programme",
-    "link": "https://rare-technologies.com/incubator/#details",
-    "desc": "RARE Technologies' student incubator program.",
     "stipend": "Yes"
   },
   {
@@ -55,7 +43,7 @@
   },
   {
     "name": "Processing Foundation Fellowship",
-    "link": "https://processingfoundation.org/fellowships/",
+    "link": "https://processingfoundation.org/programs/fellowships/",
     "desc": "Fellowship opportunities with the Processing Foundation.",
     "stipend": "Yes"
   },
@@ -78,12 +66,6 @@
     "stipend": "Yes"
   },
   {
-    "name": "XR Open Source Fellowship Program",
-    "link": "https://xrosfellowship.ficci.in/",
-    "desc": "Fellowship program for XR (Extended Reality) open source projects.",
-    "stipend": "Yes"
-  },
-  {
     "name": "Outreachy",
     "link": "https://www.outreachy.org/",
     "desc": "Outreachy program supporting diversity in open source.",
@@ -91,7 +73,7 @@
   },
   {
     "name": "Hyperledger Mentorship Program",
-    "link": "https://wiki.hyperledger.org/display/INTERN/How+to+Apply",
+    "link": "https://lf-hyperledger.atlassian.net/wiki/spaces/INTERN/pages/21954588/How+to+Apply",
     "desc": "Mentorship opportunities with Hyperledger for blockchain projects.",
     "stipend": "Yes"
   },
@@ -103,14 +85,8 @@
   },
   {
     "name": "Snowplow",
-    "link": "https://snowplowanalytics.com/company/careers/?gh_jid=1107068",
+    "link": "https://snowplow.io/careers",
     "desc": "Snowplow Analytics' career opportunities, including internships.",
-    "stipend": "Yes"
-  },
-  {
-    "name": "The X.Org Endless Vacation of Code (EVoC)",
-    "link": "https://www.x.org/wiki/XorgEVoC/",
-    "desc": "X.Org's program for students contributing to X Window System projects.",
     "stipend": "Yes"
   },
   {
@@ -132,27 +108,9 @@
     "stipend": "Yes"
   },
   {
-    "name": "Alibaba Summer of Code",
-    "link": "https://developer.aliyun.com/special/summerofcode2019en",
-    "desc": "Alibaba's summer program for open source contributions.",
-    "stipend": "Yes"
-  },
-  {
-    "name": "Vectorised IO",
-    "link": "https://vectorized.io/scholarship/",
-    "desc": "Vectorized IO's scholarship program for computer science students.",
-    "stipend": "Yes"
-  },
-  {
     "name": "Redox Summer Of Code",
     "link": "https://www.redox-os.org/rsoc/",
     "desc": "Redox OS's summer program for contributing to the operating system.",
-    "stipend": "Yes"
-  },
-  {
-    "name": "Programa de Estágio BEES",
-    "link": "https://programasambev.gupy.io/jobs/2987579",
-    "desc": "BEES internship program by Ambev for students.",
     "stipend": "Yes"
   },
   {
@@ -168,18 +126,6 @@
     "stipend": "Yes"
   },
   {
-    "name": "Microsoft Reinforcement Learning Open Source Fest",
-    "link": "https://www.microsoft.com/en-us/research/academic-program/rl-open-source-fest/",
-    "desc": "Microsoft's fest for reinforcement learning in open source.",
-    "stipend": "Yes"
-  },
-  {
-    "name": "PClub Summer Of Code",
-    "link": "https://www.pclubsummerofcode.in/",
-    "desc": "PES University's summer program for coding enthusiasts.",
-    "stipend": "No"
-  },
-  {
     "name": "Nasqueron DevOps & Dev Open Source Program",
     "link": "http://join.nasqueron.org/",
     "desc": "Nasqueron's program for DevOps and development in open source.",
@@ -192,21 +138,15 @@
     "stipend": "Yes"
   },
   {
-    "name": "Devtron",
-    "link": "https://devtron.ai/careers.html",
-    "desc": "Devtron's career opportunities, including internships.",
-    "stipend": "Yes"
-  },
-  {
     "name": "Social Summer Of Code (SSOC)",
     "link": "https://hack2skill.com/hack/ssoc",
     "desc": "Hack2Skill's program for social impact through coding.",
     "stipend": "No"
   },
   {
-    "name": "Community Bridge Mentorship (by Linux Foundation)",
-    "link": "https://people.communitybridge.org/",
-    "desc": "Linux Foundation's mentorship program through Community Bridge.",
+    "name": "LFX Mentorship (Linux Foundation)",
+    "link": "https://mentorship.lfx.linuxfoundation.org/",
+    "desc": "Linux Foundation's mentorship program, formerly known as Community Bridge.",
     "stipend": "Yes"
   },
   {
@@ -217,33 +157,21 @@
   },
   {
     "name": "Microsoft Learn Student Ambassador Program",
-    "link": "https://studentambassadors.microsoft.com/",
+    "link": "https://mvp.microsoft.com/studentambassadors",
     "desc": "Join Microsoft's program as a student ambassador.",
     "stipend": "No"
   },
   {
     "name": "Hacktoberfest",
-    "link": "https://hacktoberfest.digitalocean.com/",
+    "link": "https://hacktoberfest.com/",
     "desc": "DigitalOcean's annual event promoting open source contributions in October.",
     "stipend": "No"
   },
   {
-    "name": "Facebook Open Source",
-    "link": "https://opensource.facebook.com/",
-    "desc": "Facebook's open source projects and potential opportunities for contributions.",
+    "name": "Meta Open Source",
+    "link": "https://opensource.fb.com/",
+    "desc": "Meta's open source projects and potential opportunities for contributions.",
     "stipend": "Varies"
-  },
-  {
-    "name": "Google Season of Docs",
-    "link": "https://developers.google.com/season-of-docs/",
-    "desc": "Similar to Google Summer of Code but focused on documentation.",
-    "stipend": "Yes"
-  },
-  {
-    "name": "Rails Girls Summer of Code",
-    "link": "https://railsgirlssummerofcode.org/",
-    "desc": "Paid summer program supporting women and non-binary coders in open source.",
-    "stipend": "Yes"
   },
   {
     "name": "Techtonica",
@@ -252,14 +180,8 @@
     "stipend": "Yes"
   },
   {
-    "name": "Women Who Code",
-    "link": "https://www.womenwhocode.com/",
-    "desc": "Global community and programs supporting women in technology.",
-    "stipend": "No"
-  },
-  {
     "name": "NASA Internships",
-    "link": "https://intern.nasa.gov/",
+    "link": "https://www.nasa.gov/learning-resources/internship-programs/",
     "desc": "Internship opportunities at NASA for students interested in space-related projects.",
     "stipend": "Yes"
   },
@@ -271,13 +193,13 @@
   },
   {
     "name": "Red Hat Internships",
-    "link": "https://www.redhat.com/en/jobs/students",
+    "link": "https://www.redhat.com/en/jobs/career-paths/emerging-talent",
     "desc": "Internship opportunities at Red Hat, a leading open source technology company.",
     "stipend": "Yes"
   },
   {
     "name": "IBM Developer Internships",
-    "link": "https://www.ibm.com/employment/entrylevel/",
+    "link": "https://www.ibm.com/careers/internships",
     "desc": "Internship opportunities at IBM with a focus on software development.",
     "stipend": "Yes"
   },
