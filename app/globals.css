@@ -1,13 +1,73 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Colours are RGB channels so Tailwind can apply opacity (e.g. bg-brand/10). */
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --background: 255 255 255;
+    --foreground: 17 20 24;
+    --muted: 243 245 247;
+    --muted-foreground: 86 95 106;
+    --border: 222 226 231;
+    --control: 130 140 152;
+    --brand: 35 171 242;
+    --brand-foreground: 4 20 30;
+    --link: 5 103 156;
+  }
 
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: 9 9 11;
+      --foreground: 240 243 246;
+      --muted: 22 24 28;
+      --muted-foreground: 158 167 178;
+      --border: 42 46 53;
+      --control: 104 113 125;
+      --link: 92 194 248;
+    }
+  }
 
+  * {
+    @apply border-border;
+  }
 
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-link;
+  }
 
+  ::selection {
+    @apply bg-brand text-brand-foreground;
+  }
 
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
 
+@layer components {
+  .inline-link {
+    @apply text-link underline decoration-link/40 underline-offset-4 transition-colors hover:decoration-link;
+  }
+
+  .field {
+    @apply h-11 w-full rounded-md border border-control bg-background px-3 text-base text-foreground placeholder:text-muted-foreground sm:text-sm;
+  }
+}

@@ -1,81 +1,62 @@
 [
-    {
-      "org": "calcom",
-      "language": "typescript",
-      "label": "good+first+issue"
-    },
-    {
-        "org": "processing",
-        "language": "javascript",
-        "label": "good+first+issue"
-    },
-    {
-        "org": "amahi",
-        "language": "javascript",
-        "label": "good+first+issue"
-    },
-    {
-        "org": "52North",
-        "language": "java",
-        "label": "good+first+issue"
-    },
-    {
-        "org": "ArduPilot",
-        "language": "python",
-        "label": "good+first+issue"
-    },
-    {
-        "org": "BRL-CAD",
-        "language": "C++",
-        "label": "good+first+issue" 
-    },
-    {
-        "org": "beagleboard",
-        "language": "C",
-        "label": "good+first+issue"
-    },
-    {
-        "org": "CCExtractor",
-        "language": "C",
-        "label": "good+first+issue"
-    },
-    {
-        "org": "RocketChat",
-        "language": "typescript",
-        "label": "good+first+issue"
-    },
-    {
-        "org": "CERN",
-        "language": "python",
-        "label": "good+first+issue"
-    },
-    {
-        "org": "CGAL",
-        "language": "C++",
-        "label": "good+first+issue"
-    },
-    {
-        "org": "cncf",
-        "language": "go",
-        "label": "good+first+issue"
-    },
-    {
-        "org": "dbpedia",
-        "language": "java",
-        "label": "good+first+issue"
-    },
-    {
-        "org": "git",
-        "language": "C",
-        "label": "good+first+issue"
-    },
-    {
-        "org": "OpenChemistry",
-        "language": "python",
-        "label": "good+first+issue"
-    }
-    
-    
-
-    
+  {
+    "org": "calcom",
+    "language": "TypeScript"
+  },
+  {
+    "org": "processing",
+    "language": "JavaScript"
+  },
+  {
+    "org": "amahi",
+    "language": "JavaScript"
+  },
+  {
+    "org": "52North",
+    "language": "Java"
+  },
+  {
+    "org": "ArduPilot",
+    "language": "Python"
+  },
+  {
+    "org": "BRL-CAD",
+    "language": "C++"
+  },
+  {
+    "org": "beagleboard",
+    "language": "C"
+  },
+  {
+    "org": "CCExtractor",
+    "language": "C"
+  },
+  {
+    "org": "RocketChat",
+    "language": "TypeScript"
+  },
+  {
+    "org": "CERN",
+    "language": "Python"
+  },
+  {
+    "org": "CGAL",
+    "language": "C++"
+  },
+  {
+    "org": "cncf",
+    "language": "Go"
+  },
+  {
+    "org": "dbpedia",
+    "language": "Java"
+  },
+  {
+    "org": "git",
+    "language": "C"
+  },
+  {
+    "org": "OpenChemistry",
+    "language": "Python"
+  }
 ]

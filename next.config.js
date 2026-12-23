@@ -1,16 +1,9 @@
-// next.config.js
-
+/** @type {import('next').NextConfig} */
 module.exports = {
-    eslint: {
-      ignoreDuringBuilds: true,
-    },
-    
-      typescript: {
-        // !! WARN !!
-        // Dangerously allow production builds to successfully complete even if
-        // your project has type errors.
-        // !! WARN !!
-        ignoreBuildErrors: true,
-      },
-  };
-  
+  async redirects() {
+    return [
+      // Organizations used to have their own page; they are now a filter.
+      { source: '/issues/:org', destination: '/issues?org=:org', permanent: false },
+    ];
+  },
+};
