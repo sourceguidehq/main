@@ -44,33 +44,35 @@ function OrgCard({ org }: { org: Organization }) {
     { label: 'Website', href: org.website },
   ];
   return (
-    <article className="flex h-full gap-4 border-t py-5">
-      <OrgLogo org={org} />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <h2 className="break-words text-lg font-semibold leading-snug">{org.name}</h2>
-        <p className="mt-0.5 leading-snug">{org.tagline}</p>
-        <p className="mb-2 mt-2 text-sm text-muted-foreground [overflow-wrap:anywhere]">
-          <span className="sr-only">Technologies: </span>
-          {org.tech.slice(0, MAX_TECH).join(', ')}
-        </p>
-        <div className="-mb-3 mt-auto flex flex-wrap gap-x-4 text-[0.9375rem] sm:-mb-1.5">
-          {org.github ? (
-            <Link
-              href={issuesUrl({ org: org.github })}
-              prefetch={false}
-              className={cn(linkClass, 'font-medium')}
-            >
-              Beginner issues
-            </Link>
-          ) : null}
-          {external.map(({ label, href }) =>
-            href ? (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                {label}
-              </a>
-            ) : null
-          )}
-        </div>
+    <article className="card flex h-full flex-col p-5">
+      <div className="flex items-center gap-3.5">
+        <OrgLogo org={org} />
+        <h2 className="min-w-0 break-words text-lg font-semibold leading-tight tracking-[-0.01em]">
+          {org.name}
+        </h2>
+      </div>
+      <p className="mt-4 leading-snug">{org.tagline}</p>
+      <p className="mb-3 mt-2 text-sm text-muted-foreground [overflow-wrap:anywhere]">
+        <span className="sr-only">Technologies: </span>
+        {org.tech.slice(0, MAX_TECH).join(', ')}
+      </p>
+      <div className="-mb-3 mt-auto flex flex-wrap gap-x-5 text-[0.9375rem] sm:-mb-1.5">
+        {org.github ? (
+          <Link
+            href={issuesUrl({ org: org.github })}
+            prefetch={false}
+            className={cn(linkClass, 'font-medium')}
+          >
+            Beginner issues
+          </Link>
+        ) : null}
+        {external.map(({ label, href }) =>
+          href ? (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              {label}
+            </a>
+          ) : null
+        )}
       </div>
     </article>
   );

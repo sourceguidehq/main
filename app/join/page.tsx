@@ -39,15 +39,12 @@ export default function JoinUsPage() {
         SourceGuide is built by its contributors. If you’re looking for a first project, this site
         can be one.
       </PageHeader>
-      <ul>
+      <ul className="grid gap-4 lg:grid-cols-3">
         {ways.map(({ title, text, href, label, Icon }, i) => (
-          <li
-            key={title}
-            className="grid gap-x-12 gap-y-4 border-t py-10 lg:grid-cols-[1fr_1.35fr_16rem] lg:items-start"
-          >
-            <h2 className="heading">{title}</h2>
-            <p className="max-w-[50ch] text-lg text-muted-foreground">{text}</p>
-            <Button asChild variant={i === 0 ? 'default' : 'outline'} className="mt-2 justify-self-start lg:mt-0 lg:justify-self-end">
+          <li key={title} className="card flex flex-col items-start p-7">
+            <h2 className="text-2xl font-semibold tracking-[-0.02em]">{title}</h2>
+            <p className="mb-7 mt-3 max-w-[50ch] text-muted-foreground">{text}</p>
+            <Button asChild variant={i === 0 ? 'default' : 'secondary'} className="mt-auto">
               <a href={href} target="_blank" rel="noopener noreferrer">
                 {Icon ? <Icon aria-hidden /> : null}
                 {label}

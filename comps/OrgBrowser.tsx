@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import SearchPart from '@/comps/SearchPart';
 
 type Item = { key: string; text: string; categories: string[]; card: React.ReactNode };
 
@@ -35,36 +36,34 @@ export default function OrgBrowser({ items, categories }: { items: Item[]; categ
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-[2fr_1fr] lg:max-w-3xl">
-        <label className="block text-sm font-medium">
-          Search
+      <div className="search-bar max-w-2xl divide-y sm:flex sm:divide-y-0 sm:rounded-full">
+        <SearchPart label="Search" className="sm:flex-[1.4]">
           <input
             type="search"
             value={query}
             onChange={(e) => update(e.target.value, category)}
             placeholder="Name or technology, such as rust"
-            className="field mt-1.5 font-normal"
+            className="search-part"
           />
-        </label>
-        <label className="block text-sm font-medium">
-          Category
+        </SearchPart>
+        <SearchPart label="Category" className="sm:flex-1">
           <select
             value={category}
             onChange={(e) => update(query, e.target.value)}
-            className="field mt-1.5 font-normal"
+            className="search-part"
           >
-            <option value="">Any</option>
+            <option value="">Any category</option>
             {categories.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
-        </label>
+        </SearchPart>
       </div>
-      <p aria-live="polite" className="mt-6 text-sm text-muted-foreground">
+      <p aria-live="polite" className="mt-8 text-muted-foreground">
         {matches.length} {matches.length === 1 ? 'organization' : 'organizations'}
       </p>
       {matches.length > 0 ? (
-        <ul className="mt-4 grid gap-x-10 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {matches.map((item) => (
             <li key={item.key}>{item.card}</li>
           ))}
@@ -72,7 +71,7 @@ export default function OrgBrowser({ items, categories }: { items: Item[]; categ
       ) : (
         <div className="py-16">
           <p className="text-lg font-medium">No organizations match your search</p>
-          <p className="mt-1 text-muted-foreground">Try a broader word, or set the category to “Any”.</p>
+          <p className="mt-1 text-muted-foreground">Try a broader word, or set the category to “Any category”.</p>
         </div>
       )}
     </>

@@ -37,17 +37,17 @@ export default function About() {
         gathers good places to start and links you straight to them.
       </PageHeader>
 
-      <section aria-labelledby="parts" className="border-t pt-12 lg:grid lg:grid-cols-[1fr_2fr] lg:gap-12">
-        <h2 id="parts" className="heading">
+      <section aria-labelledby="parts">
+        <h2 id="parts" className="sr-only">
           What’s here
         </h2>
-        <ul className="mt-6 grid gap-6 lg:mt-1">
+        <ul className="grid gap-4 md:grid-cols-3">
           {parts.map(({ href, name, text }) => (
             <li key={href}>
-              <Link href={href} className="inline-link -my-2 inline-block py-2 text-xl font-semibold">
-                {name}
+              <Link href={href} className="card card-link block h-full p-7">
+                <h3 className="text-2xl font-semibold tracking-[-0.02em]">{name}</h3>
+                <p className="mt-3 text-muted-foreground">{text}</p>
               </Link>
-              <p className="mt-1 max-w-[60ch] text-lg text-muted-foreground">{text}</p>
             </li>
           ))}
         </ul>
@@ -55,7 +55,7 @@ export default function About() {
 
       <section
         aria-labelledby="makers"
-        className="mt-14 border-t pt-12 lg:grid lg:grid-cols-[1fr_2fr] lg:gap-12"
+        className="mt-20 lg:grid lg:grid-cols-[1fr_2fr] lg:gap-12"
       >
         <h2 id="makers" className="heading">
           Who made it
