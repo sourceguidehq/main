@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  DiscordLogoIcon,
   GitHubLogoIcon,
   LinkedInLogoIcon,
   TwitterLogoIcon,
@@ -19,7 +18,6 @@ const pages = [
 
 const social = [
   { name: 'GitHub', href: site.github, Icon: GitHubLogoIcon },
-  { name: 'Discord', href: site.discord, Icon: DiscordLogoIcon },
   { name: 'LinkedIn', href: site.linkedin, Icon: LinkedInLogoIcon },
   { name: 'Twitter', href: site.twitter, Icon: TwitterLogoIcon },
 ];
