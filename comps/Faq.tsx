@@ -46,28 +46,28 @@ const questions: { question: string; answer: React.ReactNode }[] = [
   {
     question: 'Why can’t I find a particular issue?',
     answer:
-      'Issues that are assigned or already have a pull request are hidden unless you tick “Include issues someone is already working on”. The list also only has open issues labeled “good first issue” in the organizations we cover, and a change on GitHub can take about an hour to show.',
+      'Issues that are assigned or already have a pull request are hidden unless you tick “Include taken issues”. The list also only has open issues labeled “good first issue” in the organizations we cover, and a change on GitHub can take about an hour to show.',
   },
 ];
 
 /** Native, so that it opens without JavaScript and find-in-page can reach the answers. */
 export default function Faq() {
   return (
-    <section aria-labelledby="faq" className="mt-14 grid gap-6 border-t pt-12 lg:grid-cols-[1fr_2fr] lg:gap-12">
+    <section aria-labelledby="faq" className="mt-20 grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-12">
       <h2 id="faq" className="heading">
         Common questions
       </h2>
-      <div className="-mt-5">
+      <div className="space-y-2.5">
         {questions.map(({ question, answer }) => (
-          <details key={question} className="group border-b">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold transition-colors hover:text-link [&::-webkit-details-marker]:hidden">
+          <details key={question} className="group rounded-3xl bg-muted">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl px-6 py-5 text-lg font-semibold transition-colors hover:text-link [&::-webkit-details-marker]:hidden">
               <h3>{question}</h3>
               <ChevronDown
                 aria-hidden
-                className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
+                className="h-4 w-4 shrink-0 transition-transform duration-300 group-open:rotate-180"
               />
             </summary>
-            <p className="max-w-[65ch] pb-5 text-lg leading-relaxed text-muted-foreground">{answer}</p>
+            <p className="max-w-[65ch] px-6 pb-6 leading-relaxed text-muted-foreground">{answer}</p>
           </details>
         ))}
       </div>

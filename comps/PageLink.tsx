@@ -14,7 +14,7 @@ export default function PageLink({ href, children }: { href: string; children: s
   return (
     <>
       {pending ? <LoadingBar /> : null}
-      <Button asChild variant="outline">
+      <Button asChild variant="secondary">
         <Link
           href={href}
           prefetch={false}

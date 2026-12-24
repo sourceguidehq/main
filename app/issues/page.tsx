@@ -104,7 +104,7 @@ export default function IssuesPage({ searchParams }: { searchParams: SearchParam
         id="results"
         tabIndex={-1}
         aria-labelledby="results-heading"
-        className="mt-4 scroll-mt-4 transition-opacity focus-visible:outline-none peer-data-[pending]:opacity-50"
+        className="mt-8 scroll-mt-6 transition-opacity focus-visible:outline-none peer-data-[pending]:opacity-50"
       >
         <h2 id="results-heading" className="sr-only">
           Results
@@ -130,13 +130,7 @@ async function Summary({ result }: Loading) {
 
 async function Results({ result, filters, page }: Loading & { filters: IssueFilters; page: number }) {
   const loaded = await result;
-  if (!loaded) {
-    return (
-      <div className="border-t">
-        <IssuesUnavailable />
-      </div>
-    );
-  }
+  if (!loaded) return <IssuesUnavailable />;
 
   const { total, issues } = loaded;
   const pages = Math.ceil(Math.min(total, MAX_RESULTS) / PER_PAGE);
@@ -145,7 +139,7 @@ async function Results({ result, filters, page }: Loading & { filters: IssueFilt
 
   if (issues.length === 0) {
     return (
-      <div className="border-t py-16">
+      <div className="py-12">
         <p className="text-lg font-medium">
           {total > 0 ? 'There are no more issues on this page' : 'No open issues match these filters'}
         </p>
@@ -164,10 +158,10 @@ async function Results({ result, filters, page }: Loading & { filters: IssueFilt
 
   return (
     <>
-      <p className="border-b pb-3 text-sm text-muted-foreground">
+      <p className="pb-3 text-muted-foreground">
         {countOpen(total)}. {ORDER[filters.sort]}
       </p>
-      <ul className="divide-y">
+      <ul className="-mx-4 space-y-1">
         {issues.map((issue) => (
           <li key={issue.id}>
             <IssueRow issue={issue} />
@@ -175,11 +169,11 @@ async function Results({ result, filters, page }: Loading & { filters: IssueFilt
         ))}
       </ul>
       {pages > 1 ? (
-        <nav aria-label="Pages" className="flex items-center justify-between gap-4 border-t pt-6">
+        <nav aria-label="Pages" className="flex items-center justify-between gap-4 pt-8">
           {page > 1 ? (
             <PageLink href={pageUrl(page - 1)}>Previous</PageLink>
           ) : (
-            <Button variant="outline" disabled>
+            <Button variant="secondary" disabled>
               Previous
             </Button>
           )}
@@ -189,7 +183,7 @@ async function Results({ result, filters, page }: Loading & { filters: IssueFilt
           {page < pages ? (
             <PageLink href={pageUrl(page + 1)}>Next</PageLink>
           ) : (
-            <Button variant="outline" disabled>
+            <Button variant="secondary" disabled>
               Next
             </Button>
           )}

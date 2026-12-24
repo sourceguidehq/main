@@ -58,7 +58,7 @@ export default function ActiveFilters({ filters, organizationName, onNavigate }:
 
   // Every filtered address costs a rate-limited GitHub search, so no prefetching.
   return (
-    <ul ref={list} aria-label="Active filters" className="flex min-w-0 max-w-full flex-wrap gap-x-2.5 gap-y-2">
+    <ul ref={list} aria-label="Active filters" className="mt-4 flex flex-wrap gap-2">
       {chips.map(([key, label], index) => (
         <li key={key} className="min-w-0 max-w-full">
           <Link
@@ -66,7 +66,7 @@ export default function ActiveFilters({ filters, organizationName, onNavigate }:
             prefetch={false}
             onClick={(e) => follow(e, index)}
             aria-label={`Remove filter: ${label}`}
-            className="flex h-11 items-center gap-2 rounded-md border bg-muted px-3 text-sm transition-colors hover:border-control"
+            className="flex h-11 items-center gap-2 rounded-full bg-muted px-4 text-sm font-medium transition-colors hover:bg-border"
           >
             <span className={key === 'q' ? 'max-w-[12rem] truncate' : 'truncate'}>{label}</span>
             <span aria-hidden="true" className="text-muted-foreground">
@@ -80,7 +80,7 @@ export default function ActiveFilters({ filters, organizationName, onNavigate }:
           href={issuesUrl({ sort: filters.sort })}
           prefetch={false}
           onClick={(e) => follow(e, 0)}
-          className="inline-link flex h-11 items-center text-sm"
+          className="inline-link flex h-11 items-center px-2 text-sm"
         >
           Clear filters
         </Link>
