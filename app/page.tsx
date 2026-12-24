@@ -2,8 +2,8 @@ import { Suspense } from 'react';
 import Link from 'next/link';
 import FirstSteps from '@/comps/FirstSteps';
 import Hero from '@/comps/Hero';
-import IssueRow from '@/comps/IssueRow';
-import IssueSkeleton from '@/comps/IssueSkeleton';
+import IssueCard from '@/comps/IssueCard';
+import { CardSkeleton } from '@/comps/IssueSkeleton';
 import IssuesUnavailable from '@/comps/IssuesUnavailable';
 import OrgLogo from '@/comps/OrgLogo';
 import PaidPrograms from '@/comps/PaidPrograms';
@@ -14,7 +14,10 @@ import { githubOrganizations, gsocYear, organizations } from '@/lib/organization
 // See app/issues/page.tsx: only the page is dynamic, the issues are cached.
 export const dynamic = 'force-dynamic';
 
-const STARTERS = 5;
+const STARTERS = 6;
+// Swiped sideways on phones, where six cards would make a long way down.
+const cardList =
+  'max-sm:-mx-5 max-sm:snap-x max-sm:scroll-px-5 max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-2 grid auto-rows-[13.75rem] gap-4 max-sm:auto-cols-[82%] max-sm:grid-flow-col sm:grid-cols-2 lg:grid-cols-3';
 // Well-known projects from different fields. Any that leave GSoC drop out.
 const FEATURED = [
   'rust-lang', 'jenkinsci', 'processing', 'FreeCAD', 'zulip',
@@ -26,32 +29,25 @@ const featured = githubOrganizations.filter((o) => FEATURED.includes(o.github.to
 export default function Home() {
   return (
     <>
-      <div className="container grid gap-14 pt-12 sm:pt-16 lg:grid-cols-2 lg:gap-12">
-        <Hero />
-        <section aria-labelledby="starters" className="relative pb-6 lg:pb-10 lg:pl-14">
-          {/* Starts the line that runs through the next section. See comps/Route.tsx. */}
-          <div
-            aria-hidden
-            className="absolute inset-y-0 -left-[15px] w-1.5 origin-top animate-route-in rounded-t-full bg-brand lg:left-[5px] lg:w-2.5"
-          />
-          <div className="flex items-baseline justify-between gap-4 border-b pb-3">
-            <h2 id="starters" className="text-xl font-semibold">
-              Good issues to start with
-            </h2>
-            <Link href="/issues" className="inline-link -my-3 shrink-0 py-3">
-              See all
-            </Link>
-          </div>
-          <Suspense fallback={<IssueSkeleton rows={STARTERS} compact />}>
-            <StarterIssues />
-          </Suspense>
-        </section>
-      </div>
+      <Hero />
+      <section aria-labelledby="starters" className="container">
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          <h2 id="starters" className="text-2xl font-semibold tracking-[-0.02em]">
+            Good issues to start with
+          </h2>
+          <Link href="/issues" className="inline-link -my-3 shrink-0 py-3">
+            See all
+          </Link>
+        </div>
+        <Suspense fallback={<CardSkeleton cards={STARTERS} className={cardList} />}>
+          <StarterIssues />
+        </Suspense>
+      </section>
 
       <FirstSteps />
       <PaidPrograms />
 
-      <section aria-labelledby="orgs" className="container pt-14 sm:pt-20">
+      <section aria-labelledby="orgs" className="container pt-20 sm:pt-28">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
           <h2 id="orgs" className="heading">
             Or start with an organization
@@ -60,12 +56,12 @@ export default function Home() {
             See all {organizations.length} from GSoC {gsocYear}
           </Link>
         </div>
-        <ul className="mt-8 grid grid-cols-1 gap-x-6 min-[380px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        <ul className="mt-8 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {featured.map((org) => (
-            <li key={org.slug}>
-              <Link href={issuesUrl({ org: org.github })} prefetch={false} className="group flex h-full items-center gap-3 py-3">
+            <li key={org.slug} className="max-md:last:hidden">
+              <Link href={issuesUrl({ org: org.github })} prefetch={false} className="card card-link flex h-full gap-3 p-3 max-sm:flex-col sm:items-center">
                 <OrgLogo org={org} />
-                <span className="min-w-0 text-sm font-semibold leading-tight sm:text-base sm:leading-tight transition-colors group-hover:text-link">
+                <span className="min-w-0 text-[0.9375rem] font-medium leading-tight">
                   {org.name}
                 </span>
               </Link>
@@ -94,10 +90,10 @@ async function StarterIssues() {
   const result = await loadIssues(noFilters);
   if (!result) return <IssuesUnavailable />;
   return (
-    <ul className="divide-y">
+    <ul className={cardList}>
       {onePerOrg(result.issues).map((issue) => (
-        <li key={issue.id}>
-          <IssueRow issue={issue} compact />
+        <li key={issue.id} className="min-w-0 snap-start">
+          <IssueCard issue={issue} />
         </li>
       ))}
     </ul>

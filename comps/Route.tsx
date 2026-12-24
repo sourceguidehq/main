@@ -5,11 +5,14 @@ import { cn } from '@/lib/utils';
  * The logo is one line folded into a hexagon: a gray S and a blue G. The home
  * page unfolds it into a path, blue while SourceGuide leads and gray after
  * that. The slope is the logo's, 1 down for 2 across, with softened bends.
+ *
+ * The middle of the line is at 12px on phones and 16px on desktop, and moves
+ * by `shift` at the fold.
  */
 
 type Size = { width: number; shift: number; bend: number; className: string };
-const PHONE: Size = { width: 6, shift: 30, bend: 8, className: 'lg:hidden' };
-const DESKTOP: Size = { width: 10, shift: 64, bend: 14, className: 'hidden lg:block' };
+const PHONE: Size = { width: 6, shift: 20, bend: 6, className: 'ml-[9px] lg:hidden' };
+const DESKTOP: Size = { width: 10, shift: 48, bend: 14, className: 'ml-[11px] hidden lg:block' };
 
 /** The blue line moves to the right and hands over to the gray one. */
 function Fold({ width, shift, bend, className }: Size) {
@@ -42,24 +45,21 @@ function Fold({ width, shift, bend, className }: Size) {
   );
 }
 
-export function RouteFold({ className }: { className?: string }) {
+export function RouteFold() {
   return (
-    <div className={cn('-ml-[15px] lg:ml-[5px]', className)}>
+    <>
       <Fold {...PHONE} />
       <Fold {...DESKTOP} />
-    </div>
+    </>
   );
 }
 
-/** A stop on the gray line, or the blue one it ends at. */
-export function RouteStop({ last = false }: { last?: boolean }) {
+/** A stop on the line. The first and last are blue, where you set out and arrive. */
+export function RouteStop({ blue = false, className }: { blue?: boolean; className?: string }) {
   return (
     <Mark
-      fill={last ? 'full' : 'none'}
-      className={cn(
-        'absolute left-1.5 top-0.5 h-6 w-6 lg:left-[3.625rem] lg:h-8 lg:w-8',
-        !last && 'fill-background text-route'
-      )}
+      fill={blue ? 'full' : 'none'}
+      className={cn('absolute top-0.5 h-6 w-6 lg:h-8 lg:w-8', !blue && 'fill-background text-route', className)}
     />
   );
 }

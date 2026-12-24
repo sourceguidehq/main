@@ -6,7 +6,7 @@ export default function NewTabArrow() {
     <span className="shrink-0">
       <ArrowUpRight
         aria-hidden
-        className="mt-0.5 h-5 w-5 text-muted-foreground transition-colors group-hover:text-link"
+        className="mt-0.5 h-5 w-5 text-muted-foreground transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
       />
       <span className="sr-only">Opens in a new tab</span>
     </span>

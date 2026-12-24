@@ -1,6 +1,6 @@
 import { RouteFold, RouteStop } from '@/comps/Route';
 
-const steps = [
+const onGitHub = [
   {
     title: 'Say hello on the issue',
     text: 'Read it to the end, then comment that you would like to work on it. Ask about anything that isn’t clear.',
@@ -19,36 +19,53 @@ const steps = [
   },
 ];
 
-/** What happens once someone leaves for GitHub. The line comes from the list above. */
+function Step({ title, text }: { title: string; text: string }) {
+  return (
+    <>
+      <h3 className="text-xl font-semibold tracking-[-0.01em]">{title}</h3>
+      <p className="mt-1 max-w-[46ch] text-muted-foreground">{text}</p>
+    </>
+  );
+}
+
+const line = 'before:absolute before:w-1.5 lg:before:w-2.5';
+
+/** The way from an issue here to a merged change. */
 export default function FirstSteps() {
   return (
-    <section aria-labelledby="steps" className="container grid lg:grid-cols-2 lg:gap-12">
-      <div className="relative pb-4 pt-6 lg:sticky lg:top-0 lg:self-start lg:pb-10 lg:pt-16">
-        {/* On phones the line passes this text on its way down. */}
-        <div aria-hidden className="absolute -inset-y-px -left-[15px] w-1.5 bg-brand lg:hidden" />
+    <section aria-labelledby="steps" className="container grid gap-10 pt-20 sm:pt-28 lg:grid-cols-2 lg:gap-12">
+      <div className="lg:sticky lg:top-28 lg:self-start">
         <h2 id="steps" className="heading">
-          Then it moves to GitHub
+          How a first contribution goes
         </h2>
         <p className="mt-4 max-w-[42ch] text-lg text-muted-foreground">
-          We take you as far as the issue. The rest happens with the people who run the project, and
-          it usually goes like this.
+          We take you as far as the issue. The rest happens on GitHub, with the people who run the
+          project.
         </p>
       </div>
-      <div>
-        <RouteFold className="-mt-px" />
-        <ol className="pb-6 sm:pb-10">
-          {steps.map(({ title, text }, i) => (
-            <li
-              key={title}
-              className="relative pb-10 pl-[52px] before:absolute before:-bottom-2 before:top-0 before:left-[15px] before:w-1.5 before:bg-route last:pb-0 last:before:hidden lg:pl-[108px] lg:before:left-[4.3125rem] lg:before:w-2.5"
-            >
-              <RouteStop last={i === steps.length - 1} />
-              <h3 className="text-xl font-semibold">{title}</h3>
-              <p className="mt-1 max-w-[46ch] text-muted-foreground">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <ol>
+        <li>
+          <div
+            className={`relative pb-8 pl-10 ${line} before:bottom-0 before:left-[9px] before:top-3 before:bg-brand lg:pl-[60px] lg:before:left-[11px]`}
+          >
+            <RouteStop blue className="left-0" />
+            <Step
+              title="Pick an issue"
+              text="Start with one from the list above, or search for a language you know."
+            />
+          </div>
+          <RouteFold />
+        </li>
+        {onGitHub.map((step, i) => (
+          <li
+            key={step.title}
+            className={`relative pb-10 pl-[60px] ${line} before:-bottom-2 before:left-[29px] before:top-0 before:bg-route last:pb-0 last:before:hidden lg:pl-[108px] lg:before:left-[59px]`}
+          >
+            <RouteStop blue={i === onGitHub.length - 1} className="left-5 lg:left-12" />
+            <Step {...step} />
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
