@@ -17,7 +17,7 @@ export default function PrivacyPolicy() {
     <div className="container">
       <PageHeader title="Privacy policy">
         SourceGuide has no accounts and doesn’t ask for your name or email address. We do use two
-        analytics services to see how the site is used. Last updated December 23, 2026.
+        analytics services to see how the site is used. Last updated December 24, 2026.
       </PageHeader>
 
       <div className="legal">
@@ -97,15 +97,6 @@ export default function PrivacyPolicy() {
 
         <h2>Changes to this policy</h2>
         <p>If what we collect changes, we will update this page and the date at the top.</p>
-
-        <h2>Contact us</h2>
-        <p>
-          Send questions about privacy to{' '}
-          <a href="mailto:ragesh@duck.com" className="inline-link">
-            ragesh@duck.com
-          </a>
-          .
-        </p>
       </div>
     </div>
   );

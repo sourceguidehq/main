@@ -40,14 +40,6 @@ export default function TermsAndConditions() {
         <p>
           We may update these terms and conditions from time to time. Any changes will be reflected on this page. It is your responsibility to review these terms periodically for changes.
         </p>
-
-        <h2>Contact us</h2>
-        <p>
-          If you have any questions or concerns about our terms and conditions, please contact us at{' '}
-          <a href="mailto:ragesh@duck.com" className="inline-link">
-            ragesh@duck.com
-          </a>.
-        </p>
       </div>
     </div>
   );
