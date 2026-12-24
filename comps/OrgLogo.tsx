@@ -1,17 +1,22 @@
 import Image from 'next/image';
 import { type Organization, orgAvatar } from '@/lib/organizations';
+import { cn } from '@/lib/utils';
 
-export default function OrgLogo({ org }: { org: Pick<Organization, 'github' | 'logo'> }) {
+const shape = 'h-12 w-12 shrink-0 rounded-[0.875rem] border';
+
+type Props = { org: Pick<Organization, 'github' | 'logo'>; className?: string };
+
+export default function OrgLogo({ org, className }: Props) {
   const src = org.github ? orgAvatar(org.github) : org.logo;
-  if (!src) return <span className="h-10 w-10 shrink-0 rounded-md border bg-muted" />;
+  if (!src) return <span className={cn(shape, 'bg-muted', className)} />;
   return (
     <Image
       src={src}
       alt=""
-      width={40}
-      height={40}
+      width={48}
+      height={48}
       unoptimized
-      className="h-10 w-10 shrink-0 rounded-md border bg-white object-contain"
+      className={cn(shape, 'bg-white object-contain', className)}
     />
   );
 }

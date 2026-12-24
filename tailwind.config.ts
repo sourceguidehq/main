@@ -20,6 +20,7 @@ const config: Config = {
       colors: {
         background: token('background'),
         foreground: token('foreground'),
+        card: token('card'),
         muted: token('muted'),
         'muted-foreground': token('muted-foreground'),
         border: token('border'),
@@ -30,17 +31,20 @@ const config: Config = {
         route: token('route'),
       },
       fontFamily: {
-        sans: ['Accents', 'var(--font-overpass)', 'sans-serif'],
+        sans: ['var(--font-figtree)', 'sans-serif'],
       },
-      borderRadius: { md: '8px' },
+      boxShadow: {
+        float: '0 1px 2px rgb(8 22 32 / 0.06), 0 8px 28px rgb(8 22 32 / 0.09)',
+      },
+      // Quick to start, then settles.
+      transitionTimingFunction: { DEFAULT: 'cubic-bezier(0.25, 1, 0.5, 1)' },
       keyframes: {
-        'route-in': {
-          from: { transform: 'scaleY(0)' },
-          to: { transform: 'scaleY(1)' },
+        rise: {
+          from: { opacity: '0', transform: 'translateY(14px)' },
         },
       },
       animation: {
-        'route-in': 'route-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1)',
+        rise: 'rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards',
       },
     },
   },

@@ -15,7 +15,7 @@ function External({ href, children }: { href: string; children: string }) {
 export default function PrivacyPolicy() {
   return (
     <div className="container">
-      <PageHeader title="Privacy policy" stacked>
+      <PageHeader title="Privacy policy">
         SourceGuide has no accounts and doesn’t ask for your name or email address. We do use two
         analytics services to see how the site is used. Last updated December 23, 2026.
       </PageHeader>

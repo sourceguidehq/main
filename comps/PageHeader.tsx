@@ -1,19 +1,8 @@
-import { cn } from '@/lib/utils';
-
-type Props = {
-  title: string;
-  children: React.ReactNode;
-  /** Keeps the intro under the title, for pages that are one column of text. */
-  stacked?: boolean;
-};
-
-export default function PageHeader({ title, children, stacked = false }: Props) {
+export default function PageHeader({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <header
-      className={cn('grid gap-x-12 gap-y-4 pb-10 pt-12 sm:pt-16', !stacked && 'lg:grid-cols-[1.35fr_1fr]')}
-    >
+    <header className="pb-9 pt-12 sm:pt-16">
       <h1 className="title">{title}</h1>
-      <p className={cn('max-w-[60ch] text-lg text-muted-foreground', !stacked && 'lg:pt-2')}>{children}</p>
+      <p className="mt-5 max-w-[62ch] text-balance text-lg text-muted-foreground">{children}</p>
     </header>
   );
 }

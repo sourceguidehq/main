@@ -31,9 +31,9 @@ const linkClass =
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t">
-      <div className="container flex flex-col gap-x-12 gap-y-4 pb-6 pt-8 lg:flex-row lg:justify-between">
-        <Link href="/" className="flex h-11 items-center gap-2.5 self-start text-xl font-bold tracking-tight">
+    <footer className="mt-24 bg-muted">
+      <div className="container flex flex-col gap-x-12 gap-y-4 pb-6 pt-10 lg:flex-row lg:justify-between">
+        <Link href="/" className="flex h-11 items-center gap-2.5 self-start text-xl font-semibold tracking-tight">
           <Image src="/favicon.svg" alt="" width={30} height={30} />
           SourceGuide
         </Link>
@@ -42,7 +42,7 @@ export default function Footer() {
             <ul className={listClass}>
               {pages.map((page) => (
                 <li key={page.href}>
-                  <Link href={page.href} className={cn(linkClass, 'font-semibold text-foreground')}>
+                  <Link href={page.href} className={cn(linkClass, 'font-medium text-foreground')}>
                     {page.name}
                   </Link>
                 </li>

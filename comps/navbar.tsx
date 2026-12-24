@@ -30,8 +30,8 @@ export default function Navbar() {
             aria-current={active ? 'page' : undefined}
             onClick={() => setOpen(false)}
             className={cn(
-              'block rounded-md transition-colors hover:text-foreground',
-              active ? 'font-semibold text-foreground' : 'text-muted-foreground',
+              'block rounded-full font-medium transition-colors hover:text-foreground',
+              active ? 'bg-muted text-foreground' : 'text-muted-foreground',
               className
             )}
           >
@@ -42,19 +42,16 @@ export default function Navbar() {
     });
 
   return (
-    <header className="border-b">
+    <header className="sticky top-0 z-40 border-b bg-background">
       <div className="container flex h-16 items-center justify-between">
-        <Link href="/" className="flex h-11 items-center gap-2.5 text-xl font-bold tracking-tight">
+        <Link href="/" className="flex h-11 items-center gap-2.5 text-xl font-semibold tracking-tight">
           <Image src="/favicon.svg" alt="" width={30} height={30} priority />
           SourceGuide
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="-mr-3 flex gap-1">
-            {/* The current page's link sits on a piece of the route. */}
-            {renderLinks(
-              'relative flex h-16 items-center px-3 aria-[current]:after:absolute aria-[current]:after:inset-x-3 aria-[current]:after:-bottom-px aria-[current]:after:h-[3px] aria-[current]:after:rounded-t-full aria-[current]:after:bg-brand'
-            )}
+          <ul className="-mr-4 flex gap-1">
+            {renderLinks('flex h-10 items-center px-4 text-[0.9375rem]')}
           </ul>
         </nav>
 
@@ -67,7 +64,7 @@ export default function Navbar() {
           <SheetContent aria-describedby={undefined} className="overflow-y-auto">
             <SheetTitle className="sr-only">Menu</SheetTitle>
             <nav aria-label="Main">
-              <ul className="mt-12 space-y-1 text-xl">{renderLinks('py-3')}</ul>
+              <ul className="mt-12 space-y-1 text-xl">{renderLinks('-mx-1 px-5 py-3')}</ul>
             </nav>
           </SheetContent>
         </Sheet>
