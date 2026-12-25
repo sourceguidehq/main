@@ -56,7 +56,7 @@ Settings are optional and listed in [`.env.example`](.env.example). Set `GITHUB_
 
 - Organizations: these come from Google's official list, so don't edit `data/` by hand. Once Google announces a new year, run `npm run update:gsoc -- 2027` with that year. Run `npm run update:gsoc` now and then to refresh repository languages.
 - Programs: add an entry to `public/programs.json`. `stipend` is `Yes`, `No` or `Varies`.
-- Social, Discord and donation links: edit `lib/site.ts`.
+- Social and donation links: edit `lib/site.ts`.
 
 ## Contributing
 

@@ -2,35 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Colours are RGB channels so Tailwind can apply opacity (e.g. bg-brand/10). */
+/* Colors are RGB channels so Tailwind can apply opacity (e.g. bg-brand/10). */
 @layer base {
   :root {
     color-scheme: light dark;
     --background: 255 255 255;
-    --foreground: 17 20 24;
-    --muted: 243 245 247;
-    --muted-foreground: 86 95 106;
-    --border: 222 226 231;
-    --control: 130 140 152;
+    --foreground: 8 22 32;
+    --card: 255 255 255;
+    --muted: 243 246 248;
+    --muted-foreground: 78 92 104;
+    --border: 216 223 229;
+    --control: 124 138 151;
+    /* The two colors of the logo: blue leads, gray is the way after that. */
     --brand: 35 171 242;
     --brand-foreground: 4 20 30;
+    --route: 168 176 184;
     --link: 5 103 156;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --background: 9 9 11;
-      --foreground: 240 243 246;
-      --muted: 22 24 28;
-      --muted-foreground: 158 167 178;
-      --border: 42 46 53;
-      --control: 104 113 125;
+      --background: 10 19 27;
+      --foreground: 236 242 246;
+      --card: 16 27 37;
+      --muted: 22 35 46;
+      --muted-foreground: 152 167 180;
+      --border: 38 53 66;
+      --control: 103 122 138;
       --link: 92 194 248;
+      --route: 88 102 115;
     }
   }
 
   * {
     @apply border-border;
+  }
+
+  /* Keeps what is scrolled or tabbed to clear of the header. */
+  html {
+    scroll-padding-top: 4rem;
   }
 
   body {
@@ -41,6 +51,10 @@
   h2,
   h3 {
     text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   :focus-visible {
@@ -55,6 +69,7 @@
     *,
     ::before,
     ::after {
+      animation-delay: 0s !important;
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -63,11 +78,63 @@
 }
 
 @layer components {
+  /* Page titles. The first letter is pulled out to line up with the text below. */
+  .title {
+    @apply -ml-[0.035em] text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem];
+  }
+
+  .heading {
+    @apply text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-4xl;
+  }
+
   .inline-link {
     @apply text-link underline decoration-link/40 underline-offset-4 transition-colors hover:decoration-link;
   }
 
-  .field {
-    @apply h-11 w-full rounded-md border border-control bg-background px-3 text-base text-foreground placeholder:text-muted-foreground sm:text-sm;
+  /* Relative, so that text hidden inside one stays inside it. */
+  .card {
+    @apply relative rounded-3xl border bg-card;
+  }
+
+  /* A card that is one link. */
+  .card-link {
+    @apply transition duration-300 hover:-translate-y-0.5 hover:border-control/60 hover:shadow-float;
+  }
+
+  /* A row of labeled fields in one rounded box. See comps/SearchPart.tsx. */
+  .search-bar {
+    @apply rounded-[2.125rem] border bg-card p-1.5 text-left shadow-float;
+  }
+
+  .search-part {
+    @apply h-[3.75rem] w-full appearance-none truncate rounded-full bg-transparent pb-1 pl-6 pr-4 pt-6 text-base text-foreground transition-colors placeholder:text-muted-foreground hover:bg-muted sm:text-[0.9375rem];
+  }
+
+  .pill {
+    @apply inline-flex h-11 max-w-full items-center gap-2 rounded-full border bg-card px-4 text-base font-medium transition-colors hover:border-foreground sm:text-sm;
+  }
+
+  .pill-on {
+    @apply border-foreground bg-muted;
+  }
+
+  /* The native arrow can't be placed. This gray is over 3:1 on every
+     background here, as a data URI can't read the colors above. */
+  select.pill,
+  select.search-part {
+    @apply appearance-none truncate bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237d8896' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 1rem center;
+    /* As wide as the choice shown, not as the longest one, where supported. */
+    field-sizing: content;
+  }
+
+  /* The text of the privacy and terms pages. */
+  .legal {
+    @apply max-w-[65ch] leading-relaxed text-muted-foreground;
+  }
+
+  .legal h2 {
+    @apply mb-2 mt-10 text-xl font-semibold text-foreground first:mt-0;
   }
 }

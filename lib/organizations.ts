@@ -28,4 +28,4 @@ export const issueCategories = Array.from(
   new Set(githubOrganizations.flatMap((o) => o.categories))
 ).sort((a, b) => a.localeCompare(b));
 
-export const orgAvatar = (login: string) => `https://github.com/${login}.png?size=80`;
+export const orgAvatar = (login: string) => `https://github.com/${login}.png?size=96`;

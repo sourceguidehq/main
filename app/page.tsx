@@ -1,19 +1,23 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
+import FirstSteps from '@/comps/FirstSteps';
 import Hero from '@/comps/Hero';
-import IssueRow from '@/comps/IssueRow';
-import IssueSkeleton from '@/comps/IssueSkeleton';
+import IssueCard from '@/comps/IssueCard';
+import { CardSkeleton } from '@/comps/IssueSkeleton';
 import IssuesUnavailable from '@/comps/IssuesUnavailable';
 import OrgLogo from '@/comps/OrgLogo';
+import PaidPrograms from '@/comps/PaidPrograms';
 import { issuesUrl, noFilters } from '@/lib/issue-filters';
 import { type Issue, loadIssues } from '@/lib/issues';
 import { githubOrganizations, gsocYear, organizations } from '@/lib/organizations';
-import programs from '@/public/programs.json';
 
 // See app/issues/page.tsx: only the page is dynamic, the issues are cached.
 export const dynamic = 'force-dynamic';
 
-const STARTERS = 5;
+const STARTERS = 6;
+// Swiped sideways on phones, where six cards would make a long way down.
+const cardList =
+  'max-sm:-mx-5 max-sm:snap-x max-sm:scroll-px-5 max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-2 grid auto-rows-[13.75rem] gap-4 max-sm:auto-cols-[82%] max-sm:grid-flow-col sm:grid-cols-2 lg:grid-cols-3';
 // Well-known projects from different fields. Any that leave GSoC drop out.
 const FEATURED = [
   'rust-lang', 'jenkinsci', 'processing', 'FreeCAD', 'zulip',
@@ -21,43 +25,43 @@ const FEATURED = [
   'llvm', 'wagtail', 'swiftlang', 'internetarchive', 'JuliaLang',
 ].map((login) => login.toLowerCase());
 const featured = githubOrganizations.filter((o) => FEATURED.includes(o.github.toLowerCase()));
-const paid = programs.filter((p) => p.stipend === 'Yes').length;
 
 export default function Home() {
   return (
-    <div className="container">
-      <div className="grid gap-14 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-20 lg:py-24">
-        <Hero />
-        <section aria-labelledby="starters">
-          <div className="flex items-baseline justify-between gap-4 border-b pb-3">
-            <h2 id="starters" className="font-medium">
-              Good issues to start with
-            </h2>
-            <Link href="/issues" className="inline-link text-sm">
-              See all
-            </Link>
-          </div>
-          <Suspense fallback={<IssueSkeleton rows={STARTERS} />}>
-            <StarterIssues />
-          </Suspense>
-        </section>
-      </div>
-
-      <section aria-labelledby="orgs" className="border-t py-14 sm:py-20">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h2 id="orgs" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Start with an organization
+    <>
+      <Hero />
+      <section aria-labelledby="starters" className="container">
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          <h2 id="starters" className="text-2xl font-semibold tracking-[-0.02em]">
+            Good issues to start with
           </h2>
-          <Link href="/organizations" className="inline-link">
+          <Link href="/issues" className="inline-link -my-3 shrink-0 py-3">
+            See all
+          </Link>
+        </div>
+        <Suspense fallback={<CardSkeleton cards={STARTERS} className={cardList} />}>
+          <StarterIssues />
+        </Suspense>
+      </section>
+
+      <FirstSteps />
+      <PaidPrograms />
+
+      <section aria-labelledby="orgs" className="container pt-20 sm:pt-28">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
+          <h2 id="orgs" className="heading">
+            Or start with an organization
+          </h2>
+          <Link href="/organizations" className="inline-link -my-2.5 py-2.5">
             See all {organizations.length} from GSoC {gsocYear}
           </Link>
         </div>
-        <ul className="mt-8 grid grid-cols-1 gap-x-8 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        <ul className="mt-8 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {featured.map((org) => (
-            <li key={org.slug}>
-              <Link href={issuesUrl({ org: org.github })} prefetch={false} className="group flex items-center gap-3 py-3">
+            <li key={org.slug} className="max-md:last:hidden">
+              <Link href={issuesUrl({ org: org.github })} prefetch={false} className="card card-link flex h-full gap-3 p-3 max-sm:flex-col sm:items-center">
                 <OrgLogo org={org} />
-                <span className="min-w-0 text-sm font-medium leading-snug transition-colors group-hover:text-link">
+                <span className="min-w-0 text-[0.9375rem] font-medium leading-tight">
                   {org.name}
                 </span>
               </Link>
@@ -65,23 +69,7 @@ export default function Home() {
           ))}
         </ul>
       </section>
-
-      <section
-        aria-labelledby="programs"
-        className="grid gap-6 border-t py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-20"
-      >
-        <h2 id="programs" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-          Get mentored, and often paid, to contribute
-        </h2>
-        <p className="text-lg text-muted-foreground">
-          {paid} of the {programs.length} programs we list pay a stipend, including Google Summer of
-          Code, Outreachy and the MLH Fellowship.{' '}
-          <Link href="/programs" className="inline-link">
-            Compare programs
-          </Link>
-        </p>
-      </section>
-    </div>
+    </>
   );
 }
 
@@ -102,10 +90,10 @@ async function StarterIssues() {
   const result = await loadIssues(noFilters);
   if (!result) return <IssuesUnavailable />;
   return (
-    <ul className="divide-y">
+    <ul className={cardList}>
       {onePerOrg(result.issues).map((issue) => (
-        <li key={issue.id}>
-          <IssueRow issue={issue} compact />
+        <li key={issue.id} className="min-w-0 snap-start">
+          <IssueCard issue={issue} />
         </li>
       ))}
     </ul>

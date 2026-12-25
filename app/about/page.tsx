@@ -1,48 +1,80 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Faq from '@/comps/Faq';
 import PageHeader from '@/comps/PageHeader';
+import { githubOrganizations, gsocYear, organizations } from '@/lib/organizations';
+import { site } from '@/lib/site';
+import programs from '@/public/programs.json';
 
 export const metadata: Metadata = {
   title: 'About',
   description: 'What SourceGuide is, who started it, and answers to common questions.',
 };
 
+const parts = [
+  {
+    href: '/issues',
+    name: 'Issues',
+    text: `Open issues that ${githubOrganizations.length} organizations have labeled “good first issue” on GitHub. We put the ones that look best to start with first, and hide those already taken.`,
+  },
+  {
+    href: '/organizations',
+    name: 'Organizations',
+    text: `All ${organizations.length} organizations Google accepted for Summer of Code ${gsocYear}, with their technologies and project ideas.`,
+  },
+  {
+    href: '/programs',
+    name: 'Programs',
+    text: `${programs.length} fellowships, internships and mentorships, grouped by whether they are paid.`,
+  },
+];
+
 export default function About() {
   return (
     <div className="container">
-      <PageHeader title="SourceGuide empowers and connects open source enthusiasts worldwide">
-        We strive to create a dynamic platform that serves as a central hub for discovering,
-        contributing to, and collaborating on innovative open source projects.
+      <PageHeader title="We help people make their first open source contribution">
+        Open source projects are open to anyone, but it’s hard to know where to begin. SourceGuide
+        gathers good places to start and links you straight to them.
       </PageHeader>
 
-      <div className="grid gap-12 border-t py-14 md:grid-cols-2 md:gap-16">
-        <section>
-          <h2 className="text-2xl font-semibold tracking-tight">Our vision</h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            We envision a future where SourceGuide becomes the go-to destination for developers,
-            mentors, and contributors seeking meaningful opportunities and resources in the open
-            source realm. We aim to foster a culture of knowledge sharing, skill enhancement, and
-            community building, ultimately contributing to the advancement of the global open source
-            ecosystem.
-          </p>
-        </section>
-        <section>
-          <h2 className="text-2xl font-semibold tracking-tight">How it started</h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            SourceGuide was initiated in 2023 to establish a collaborative repository of open source
-            projects, internships, and mentorship opportunities. It was founded by{' '}
-            <a href="https://github.com/ezhillragesh" target="_blank" rel="noopener noreferrer" className="inline-link">
-              Ezhill Ragesh
-            </a>{' '}
-            and{' '}
-            <a href="https://github.com/ashura-code" target="_blank" rel="noopener noreferrer" className="inline-link">
-              Adhitya Nantish
-            </a>
-            , and provides a curated space where people from diverse backgrounds can share,
-            contribute to, and explore open source initiatives.
-          </p>
-        </section>
-      </div>
+      <section aria-labelledby="parts">
+        <h2 id="parts" className="sr-only">
+          What’s here
+        </h2>
+        <ul className="grid gap-4 md:grid-cols-3">
+          {parts.map(({ href, name, text }) => (
+            <li key={href}>
+              <Link href={href} className="card card-link block h-full p-7">
+                <h3 className="text-2xl font-semibold tracking-[-0.02em]">{name}</h3>
+                <p className="mt-3 text-muted-foreground">{text}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section
+        aria-labelledby="makers"
+        className="mt-20 lg:grid lg:grid-cols-[1fr_2fr] lg:gap-12"
+      >
+        <h2 id="makers" className="heading">
+          Who made it
+        </h2>
+        <p className="mt-6 max-w-[60ch] text-lg text-muted-foreground lg:mt-1">
+          <a href="https://github.com/ezhillragesh" target="_blank" rel="noopener noreferrer" className="inline-link">
+            Ezhill Ragesh
+          </a>{' '}
+          and{' '}
+          <a href="https://github.com/ashura-code" target="_blank" rel="noopener noreferrer" className="inline-link">
+            Adhitya Nantish
+          </a>{' '}
+          started SourceGuide in 2023. It is open source itself, under the MIT license, and{' '}
+          <a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-link">
+            its code is on GitHub
+          </a>
+          .
+        </p>
+      </section>
 
       <Faq />
     </div>

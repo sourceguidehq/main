@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import ActiveFilters from '@/comps/ActiveFilters';
 import IssueFilterForm from '@/comps/IssueFilterForm';
 import IssueRow from '@/comps/IssueRow';
 import IssueSkeleton from '@/comps/IssueSkeleton';
 import IssuesUnavailable from '@/comps/IssuesUnavailable';
 import PageHeader from '@/comps/PageHeader';
+import PageLink from '@/comps/PageLink';
 import {
   activityWindows,
   type IssueFilters,
@@ -17,7 +17,7 @@ import {
   sorts,
   workTypes,
 } from '@/lib/issue-filters';
-import { loadIssues, MAX_RESULTS, PER_PAGE } from '@/lib/issues';
+import { type IssuePage, loadIssues, MAX_RESULTS, PER_PAGE } from '@/lib/issues';
 import { languages } from '@/lib/languages';
 import { githubOrganizations, gsocYear, issueCategories } from '@/lib/organizations';
 
@@ -33,8 +33,8 @@ const LAST_PAGE = Math.ceil(MAX_RESULTS / PER_PAGE);
 const formatCount = (n: number) => n.toLocaleString('en-US');
 
 const ORDER: Record<Sort, string> = {
-  recommended:
-    'Recently active ones come first, favouring those opened by maintainers in projects that recently finished beginner issues. Projects are mixed.',
+  // The about page has the whole answer.
+  recommended: 'Recently active ones come first, favoring those opened by maintainers.',
   newest: 'Newest first.',
   active: 'Recently active first.',
 };
@@ -72,12 +72,15 @@ function parse(params: SearchParams): { filters: IssueFilters; page: number } {
 
 export default function IssuesPage({ searchParams }: { searchParams: SearchParams }) {
   const { filters, page } = parse(searchParams);
-  const organization = githubOrganizations.find((o) => o.github === filters.org);
+  const url = issuesUrl(filters, page);
+  // Not awaited here, so that the filters show at once. Shared below, as every
+  // new search counts towards GitHub's rate limit.
+  const result = loadIssues(filters, page);
 
   return (
     <div className="container">
       <PageHeader title="Beginner-friendly GSoC issues">
-        Open issues labelled “good first issue” by the {githubOrganizations.length} organizations
+        Open issues labeled “good first issue” by the {githubOrganizations.length} organizations
         from Google Summer of Code {gsocYear} that work on GitHub. Issues that are already assigned
         or have a pull request are hidden by default.
       </PageHeader>
@@ -90,32 +93,59 @@ export default function IssuesPage({ searchParams }: { searchParams: SearchParam
           name,
           categories,
         }))}
+      />
+      {/* Always on the page, since screen readers can miss a new live region. */}
+      <p role="status" className="sr-only">
+        <Suspense key={url} fallback="Loading issues">
+          <Summary result={result} />
+        </Suspense>
+      </p>
+      <section
+        id="results"
+        tabIndex={-1}
+        aria-labelledby="results-heading"
+        className="mt-8 scroll-mt-6 transition-opacity focus-visible:outline-none peer-data-[pending]:opacity-50"
       >
-        <ActiveFilters filters={filters} organizationName={organization?.name} />
-      </IssueFilterForm>
-      <Suspense key={issuesUrl(filters, page)} fallback={<IssueSkeleton rows={8} />}>
-        <Results filters={filters} page={page} />
-      </Suspense>
+        <h2 id="results-heading" className="sr-only">
+          Results
+        </h2>
+        <Suspense key={url} fallback={<IssueSkeleton rows={8} />}>
+          <Results result={result} filters={filters} page={page} />
+        </Suspense>
+      </section>
     </div>
   );
 }
 
-async function Results({ filters, page }: { filters: IssueFilters; page: number }) {
-  const result = await loadIssues(filters, page);
-  if (!result) return <IssuesUnavailable />;
+type Loading = { result: Promise<IssuePage | null> };
 
-  const { total, issues } = result;
+const countOpen = (total: number) =>
+  `${formatCount(total)} open ${total === 1 ? 'issue' : 'issues'}`;
+
+async function Summary({ result }: Loading) {
+  const loaded = await result;
+  if (!loaded) return 'Couldn’t load issues from GitHub';
+  return loaded.total > 0 ? countOpen(loaded.total) : 'No open issues match these filters';
+}
+
+async function Results({ result, filters, page }: Loading & { filters: IssueFilters; page: number }) {
+  const loaded = await result;
+  if (!loaded) return <IssuesUnavailable />;
+
+  const { total, issues } = loaded;
   const pages = Math.ceil(Math.min(total, MAX_RESULTS) / PER_PAGE);
+  // To the top of the results rather than of the page, past the filters.
+  const pageUrl = (to: number) => `${issuesUrl(filters, to)}#results`;
 
   if (issues.length === 0) {
     return (
-      <div role="status" className="border-t py-16">
+      <div className="py-12">
         <p className="text-lg font-medium">
           {total > 0 ? 'There are no more issues on this page' : 'No open issues match these filters'}
         </p>
         <p className="mt-1 text-muted-foreground">
           {total > 0 ? (
-            <Link href={issuesUrl(filters)} className="inline-link">
+            <Link href={pageUrl(1)} className="inline-link">
               Back to the first page
             </Link>
           ) : (
@@ -128,13 +158,10 @@ async function Results({ filters, page }: { filters: IssueFilters; page: number 
 
   return (
     <>
-      <p role="status" className="border-b pb-3 pt-4 text-sm text-muted-foreground">
-        {formatCount(total)} open {total === 1 ? 'issue' : 'issues'}. {ORDER[filters.sort]}
-        {total > MAX_RESULTS
-          ? ` You can page through the first ${formatCount(MAX_RESULTS)}; use the filters to reach the rest.`
-          : null}
+      <p className="pb-3 text-muted-foreground">
+        {countOpen(total)}. {ORDER[filters.sort]}
       </p>
-      <ul className="divide-y">
+      <ul className="-mx-4 space-y-1">
         {issues.map((issue) => (
           <li key={issue.id}>
             <IssueRow issue={issue} />
@@ -142,28 +169,32 @@ async function Results({ filters, page }: { filters: IssueFilters; page: number 
         ))}
       </ul>
       {pages > 1 ? (
-        <nav aria-label="Pages" className="flex items-center justify-between gap-4 border-t pt-6">
-          <PageLink href={page > 1 ? issuesUrl(filters, page - 1) : null}>Previous</PageLink>
+        <nav aria-label="Pages" className="flex items-center justify-between gap-4 pt-8">
+          {page > 1 ? (
+            <PageLink href={pageUrl(page - 1)}>Previous</PageLink>
+          ) : (
+            <Button variant="secondary" disabled>
+              Previous
+            </Button>
+          )}
           <p className="text-sm text-muted-foreground">
             Page {page} of {pages}
           </p>
-          <PageLink href={page < pages ? issuesUrl(filters, page + 1) : null}>Next</PageLink>
+          {page < pages ? (
+            <PageLink href={pageUrl(page + 1)}>Next</PageLink>
+          ) : (
+            <Button variant="secondary" disabled>
+              Next
+            </Button>
+          )}
         </nav>
       ) : null}
+      {page === LAST_PAGE && total > MAX_RESULTS ? (
+        <p className="mt-6 text-sm text-muted-foreground">
+          GitHub only lists the first {formatCount(MAX_RESULTS)} matches. Use the filters to reach
+          the rest.
+        </p>
+      ) : null}
     </>
-  );
-}
-
-function PageLink({ href, children }: { href: string | null; children: string }) {
-  return href ? (
-    <Button asChild variant="outline">
-      <Link href={href} prefetch={false}>
-        {children}
-      </Link>
-    </Button>
-  ) : (
-    <Button variant="outline" disabled>
-      {children}
-    </Button>
   );
 }

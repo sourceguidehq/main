@@ -1,61 +1,103 @@
 import type { Metadata } from 'next';
+import PageHeader from '@/comps/PageHeader';
 
 export const metadata: Metadata = { title: 'Privacy policy' };
 
+function External({ href, children }: { href: string; children: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-link">
+      {children}
+    </a>
+  );
+}
+
+// Describes what app/layout.tsx loads. Keep the two in step.
 export default function PrivacyPolicy() {
   return (
-    <div className="container max-w-3xl py-12 sm:py-16">
-      <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
-        Privacy Policy
-      </h1>
+    <div className="container">
+      <PageHeader title="Privacy policy">
+        SourceGuide has no accounts and doesn’t ask for your name or email address. We do use two
+        analytics services to see how the site is used. Last updated December 24, 2026.
+      </PageHeader>
 
-      <p className="mt-4 text-lg text-muted-foreground">
-        Your privacy is important to us. This Privacy Policy explains how we handle user information when you visit our website.
-      </p>
+      <div className="legal">
+        <h2>What we collect</h2>
+        <p>
+          Vercel Web Analytics and Google Analytics record visits to our pages. For each visit they
+          record:
+        </p>
+        <ul className="mt-3 list-disc space-y-1 pl-5">
+          <li>the page address, which can include your search words and filters</li>
+          <li>the site or link you came from</li>
+          <li>the date and time</li>
+          <li>your browser, operating system and type of device</li>
+          <li>your approximate location, such as your city or country</li>
+        </ul>
+        <p className="mt-3">
+          Google Analytics also records some of what you do on a page, such as scrolling or following
+          a link to another site. It gives your browser a random ID, so it can tell that two visits
+          came from the same browser.
+        </p>
 
-      <h2 className="mb-2 mt-10 text-xl font-semibold">Information We Don’t Collect</h2>
-      <p className="leading-relaxed text-muted-foreground">
-        We want to assure you that we do not collect any personal information from users visiting our website. You can explore our site anonymously without providing any identifiable details.
-      </p>
+        <h2>How we use it</h2>
+        <p>
+          We use it to learn which pages are useful and what to improve. We don’t sell it or use it
+          to show ads.
+        </p>
 
-      <h2 className="mb-2 mt-10 text-xl font-semibold">How We Use Your Information</h2>
-      <p className="leading-relaxed text-muted-foreground">
-        Since we don’t collect any user information, there is no usage of such information. Your privacy is of utmost importance to us, and you can navigate our site without concerns about your personal data being used for any purposes.
-      </p>
+        <h2>Cookies</h2>
+        <p>
+          Google Analytics stores cookies whose names start with “_ga”. They hold the random ID and
+          can stay in your browser for up to two years. Vercel Web Analytics doesn’t use cookies, and
+          we set no others.
+        </p>
 
-      <h2 className="mb-2 mt-10 text-xl font-semibold">Cookies</h2>
-      <p className="leading-relaxed text-muted-foreground">
-        Our website may use cookies for essential functions, such as remembering your preferences. Cookies are small text files stored on your device, and they are not used to track or identify users. You have the option to manage or disable cookies in your browser settings.
-      </p>
+        <h2>How to opt out</h2>
+        <p>
+          You can block or delete cookies in your browser settings, use a content blocker, or install
+          Google’s{' '}
+          <External href="https://tools.google.com/dlpage/gaoptout">
+            Analytics opt-out add-on
+          </External>
+          . The site works the same without them.
+        </p>
 
-      <h2 className="mb-2 mt-10 text-xl font-semibold">Third-Party Links</h2>
-      <p className="leading-relaxed text-muted-foreground">
-        Our website may contain links to third-party websites. Please note that we are not responsible for the privacy practices of such sites. We encourage you to read the privacy policies of each website you visit to understand how they collect, use, and safeguard your information.
-      </p>
+        <h2>Who else receives data</h2>
+        <p>
+          Vercel hosts this site, and Vercel and Google process the analytics for us. Read{' '}
+          <External href="https://vercel.com/docs/analytics/privacy-policy">
+            how Vercel handles analytics data
+          </External>{' '}
+          and{' '}
+          <External href="https://policies.google.com/technologies/partner-sites">
+            how Google uses data from sites like ours
+          </External>
+          . Organization logos load from GitHub and Google, so your browser also sends them your IP
+          address, as it does to every site it contacts.
+        </p>
 
-      <h2 className="mb-2 mt-10 text-xl font-semibold">Policy Changes</h2>
-      <p className="leading-relaxed text-muted-foreground">
-        We may update our Privacy Policy from time to time to reflect changes in our practices. Any changes will be reflected on this page. It is your responsibility to review this Privacy Policy periodically to stay informed about how we are protecting your information.
-      </p>
+        <h2>Links to other sites</h2>
+        <p>
+          Issues, organizations and programs link to sites we don’t run. Their own privacy policies
+          apply there.
+        </p>
 
-      <h2 className="mb-2 mt-10 text-xl font-semibold">Contact Us</h2>
-      <p className="leading-relaxed text-muted-foreground">
-        If you have any questions or concerns about our Privacy Policy, please feel free to contact us at{' '}
-        <a href="mailto:ragesh@duck.com" className="inline-link">
-          ragesh@duck.com
-        </a>.
-        We are committed to addressing any inquiries related to your privacy and data security.
-      </p>
+        <h2>Security</h2>
+        <p>
+          Pages are sent over an encrypted connection (HTTPS). We don’t keep a database of visitors;
+          analytics data is held by Vercel and Google.
+        </p>
 
-      <h2 className="mb-2 mt-10 text-xl font-semibold">Data Security</h2>
-      <p className="leading-relaxed text-muted-foreground">
-        We take the security of your data seriously. While we don’t collect personal information, we employ measures to protect any data that may be collected through cookies or other means. Our security measures include encryption, access controls, and regular security assessments.
-      </p>
+        <h2>Children’s privacy</h2>
+        <p>
+          Our website is not directed at individuals under the age of 13. We do not knowingly collect
+          personal information from children. If you believe that a child has provided us with
+          personal information, please contact us, and we will take steps to delete it.
+        </p>
 
-      <h2 className="mb-2 mt-10 text-xl font-semibold">Children’s Privacy</h2>
-      <p className="leading-relaxed text-muted-foreground">
-        Our website is not directed at individuals under the age of 13. We do not knowingly collect information from children. If you believe that a child has provided us with personal information, please contact us, and we will take steps to delete such information.
-      </p>
+        <h2>Changes to this policy</h2>
+        <p>If what we collect changes, we will update this page and the date at the top.</p>
+      </div>
     </div>
   );
 }

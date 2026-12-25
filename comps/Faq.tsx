@@ -1,11 +1,5 @@
-'use client';
 import Link from 'next/link';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
+import { ChevronDown } from 'lucide-react';
 import { site } from '@/lib/site';
 
 const questions: { question: string; answer: React.ReactNode }[] = [
@@ -28,8 +22,7 @@ const questions: { question: string; answer: React.ReactNode }[] = [
   },
   {
     question: 'Are all GSoC organizations included here?',
-    answer:
-      (
+    answer: (
       <>
         Yes. The{' '}
         <Link href="/organizations" className="inline-link">
@@ -43,36 +36,41 @@ const questions: { question: string; answer: React.ReactNode }[] = [
   {
     question: 'How does it find beginner-friendly issues?',
     answer:
-      'We search GitHub for open issues that the organizations have labelled “good first issue”. Results refresh about once an hour.',
+      'We search GitHub for open issues that the organizations have labeled “good first issue”. Results refresh about once an hour.',
   },
   {
     question: 'How is “Best to start with” ordered?',
     answer:
-      'Recently active issues come first, favouring ones opened by maintainers, with a clear description and not too long a discussion, in projects that recently finished beginner issues. Projects are mixed so one doesn’t fill the list. It is an automatic estimate, so read the issue and ask in a comment before you start.',
+      'Recently active issues come first, favoring ones opened by maintainers, with a clear description and not too long a discussion, in projects that recently finished beginner issues. Projects are mixed so one doesn’t fill the list. It is an automatic estimate, so read the issue and ask in a comment before you start.',
   },
   {
     question: 'Why can’t I find a particular issue?',
     answer:
-      'Issues that are assigned or already have a pull request are hidden unless you tick “Include issues someone is already working on”. The list also only has open issues labelled “good first issue” in the organizations we cover, and a change on GitHub can take about an hour to show.',
+      'Issues that are assigned or already have a pull request are hidden unless you tick “Include taken issues”. The list also only has open issues labeled “good first issue” in the organizations we cover, and a change on GitHub can take about an hour to show.',
   },
 ];
 
+/** Native, so that it opens without JavaScript and find-in-page can reach the answers. */
 export default function Faq() {
   return (
-    <section aria-labelledby="faq" className="grid gap-6 border-t py-14 lg:grid-cols-[1fr_2fr] lg:gap-16">
-      <h2 id="faq" className="text-2xl font-semibold tracking-tight">
-        Frequently asked questions
+    <section aria-labelledby="faq" className="mt-20 grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-12">
+      <h2 id="faq" className="heading">
+        Common questions
       </h2>
-      <Accordion type="single" collapsible className="-mt-5">
+      <div className="space-y-2.5">
         {questions.map(({ question, answer }) => (
-          <AccordionItem key={question} value={question}>
-            <AccordionTrigger className="text-lg">{question}</AccordionTrigger>
-            <AccordionContent className="max-w-[65ch] text-base leading-relaxed text-muted-foreground">
-              {answer}
-            </AccordionContent>
-          </AccordionItem>
+          <details key={question} className="group rounded-3xl bg-muted">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl px-6 py-5 text-lg font-semibold transition-colors hover:text-link [&::-webkit-details-marker]:hidden">
+              <h3>{question}</h3>
+              <ChevronDown
+                aria-hidden
+                className="h-4 w-4 shrink-0 transition-transform duration-300 group-open:rotate-180"
+              />
+            </summary>
+            <p className="max-w-[65ch] px-6 pb-6 leading-relaxed text-muted-foreground">{answer}</p>
+          </details>
         ))}
-      </Accordion>
+      </div>
     </section>
   );
 }

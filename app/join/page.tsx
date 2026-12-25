@@ -1,47 +1,51 @@
 import type { Metadata } from 'next';
-import { DiscordLogoIcon, GitHubLogoIcon } from '@radix-ui/react-icons';
+import { GitHubLogoIcon } from '@radix-ui/react-icons';
 import { Button } from '@/components/ui/button';
 import PageHeader from '@/comps/PageHeader';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Join us',
-  description: 'Contribute to SourceGuide, join the community on Discord, or support the project.',
+  description: 'Contribute to SourceGuide or support the project.',
 };
+
+const ways = [
+  {
+    title: 'Work on the site',
+    text: 'Fix something, improve the design, or add a program we should list. The contributing guide in the repository shows how to send a change.',
+    href: site.github,
+    label: 'Contribute on GitHub',
+    Icon: GitHubLogoIcon,
+  },
+  {
+    title: 'Chip in',
+    text: 'Donations help us improve the site and keep it free for everyone who wants to get into open source.',
+    href: site.donate,
+    label: 'Donate',
+  },
+];
 
 export default function JoinUsPage() {
   return (
     <div className="container">
       <PageHeader title="Join the SourceGuide community">
-        SourceGuide is built by its contributors. Bring your skills and ideas, whether that’s code,
-        design, or a program we should list.
+        SourceGuide is built by its contributors. If you’re looking for a first project, this site
+        can be one.
       </PageHeader>
-      <div className="flex flex-wrap gap-3 pb-14">
-        <Button asChild>
-          <a href={site.github} target="_blank" rel="noopener noreferrer">
-            <GitHubLogoIcon aria-hidden />
-            Contribute on GitHub
-          </a>
-        </Button>
-        <Button asChild variant="outline">
-          <a href={site.discord} target="_blank" rel="noopener noreferrer">
-            <DiscordLogoIcon aria-hidden />
-            Join our Discord
-          </a>
-        </Button>
-      </div>
-      <section className="border-t py-14">
-        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Support us</h2>
-        <p className="mt-4 max-w-[60ch] text-lg text-muted-foreground">
-          Donations help us improve the site and keep it free for everyone who wants to get into
-          open source.
-        </p>
-        <Button asChild variant="outline" className="mt-6">
-          <a href={site.donate} target="_blank" rel="noopener noreferrer">
-            Donate
-          </a>
-        </Button>
-      </section>
+      <ul className="grid gap-4 md:grid-cols-2">
+        {ways.map(({ title, text, href, label, Icon }, i) => (
+          <li key={title} className="card flex flex-col items-start p-7">
+            <h2 className="text-2xl font-semibold tracking-[-0.02em]">{title}</h2>
+            <p className="mb-7 mt-3 max-w-[50ch] text-muted-foreground">{text}</p>
+            <Button asChild variant={i === 0 ? 'default' : 'secondary'} className="mt-auto">
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {Icon ? <Icon aria-hidden /> : null}
+                {label}
+              </a>
+            </Button>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

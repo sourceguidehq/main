@@ -12,13 +12,15 @@ const config: Config = {
   theme: {
     container: {
       center: true,
-      padding: { DEFAULT: '1.25rem', sm: '2rem' },
+      // One fluid value: per-breakpoint padding only applies to `screens` below.
+      padding: 'clamp(1.25rem, 4vw, 2rem)',
       screens: { '2xl': '1200px' },
     },
     extend: {
       colors: {
         background: token('background'),
         foreground: token('foreground'),
+        card: token('card'),
         muted: token('muted'),
         'muted-foreground': token('muted-foreground'),
         border: token('border'),
@@ -26,23 +28,23 @@ const config: Config = {
         brand: token('brand'),
         'brand-foreground': token('brand-foreground'),
         link: token('link'),
+        route: token('route'),
       },
       fontFamily: {
-        sans: ['var(--font-poppins)', 'sans-serif'],
+        sans: ['var(--font-figtree)', 'sans-serif'],
       },
+      boxShadow: {
+        float: '0 1px 2px rgb(8 22 32 / 0.06), 0 8px 28px rgb(8 22 32 / 0.09)',
+      },
+      // Quick to start, then settles.
+      transitionTimingFunction: { DEFAULT: 'cubic-bezier(0.25, 1, 0.5, 1)' },
       keyframes: {
-        'accordion-down': {
-          from: { height: '0' },
-          to: { height: 'var(--radix-accordion-content-height)' },
-        },
-        'accordion-up': {
-          from: { height: 'var(--radix-accordion-content-height)' },
-          to: { height: '0' },
+        rise: {
+          from: { opacity: '0', transform: 'translateY(14px)' },
         },
       },
       animation: {
-        'accordion-down': 'accordion-down 0.2s ease-out',
-        'accordion-up': 'accordion-up 0.2s ease-out',
+        rise: 'rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards',
       },
     },
   },

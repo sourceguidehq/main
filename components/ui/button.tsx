@@ -5,16 +5,16 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-base font-semibold transition duration-200 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default: "bg-brand text-brand-foreground hover:bg-brand/85",
-        outline: "border border-control bg-transparent text-foreground hover:bg-muted",
+        secondary: "bg-foreground/[0.07] text-foreground hover:bg-foreground/[0.12]",
         ghost: "text-foreground hover:bg-muted",
       },
       size: {
-        default: "h-11 px-5",
+        default: "h-12 px-6",
         sm: "h-9 px-3",
         icon: "h-11 w-11",
       },
